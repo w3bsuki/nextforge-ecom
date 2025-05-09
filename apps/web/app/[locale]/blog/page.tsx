@@ -1,5 +1,4 @@
 import { blog } from '@repo/cms';
-import { Feed } from '@repo/cms/components/feed';
 import { Image } from '@repo/cms/components/image';
 import { cn } from '@repo/design-system/lib/utils';
 import { getDictionary } from '@repo/internationalization';
@@ -27,6 +26,7 @@ export const generateMetadata = async ({
 const BlogIndex = async ({ params }: BlogProps) => {
   const { locale } = await params;
   const dictionary = await getDictionary(locale);
+  const posts = await blog.getPosts();
 
   const jsonLd: WithContext<Blog> = {
     '@type': 'Blog',
@@ -44,15 +44,9 @@ const BlogIndex = async ({ params }: BlogProps) => {
             </h4>
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <Feed queries={[blog.postsQuery]}>
-              {async ([data]) => {
-                'use server';
-
-                if (!data.blog.posts.items.length) {
-                  return null;
-                }
-
-                return data.blog.posts.items.map((post, index) => (
+            {posts.length === 0
+              ? null
+              : posts.map((post, index) => (
                   <Link
                     href={`/blog/${post._slug}`}
                     className={cn(
@@ -85,9 +79,7 @@ const BlogIndex = async ({ params }: BlogProps) => {
                       </p>
                     </div>
                   </Link>
-                ));
-              }}
-            </Feed>
+                ))}
           </div>
         </div>
       </div>
