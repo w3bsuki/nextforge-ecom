@@ -15,7 +15,15 @@
       "docs": "Docs",
       "contact": "Contact",
       "signIn": "Sign in",
-      "signUp": "Get started"
+      "signUp": "Get started",
+      "women": "Women",
+      "men": "Men",
+      "kids": "Kids",
+      "sale": "Sale",
+      "newIn": "New In",
+      "search": "Search",
+      "recentlyViewed": "Recently Viewed",
+      "wishlist": "Wishlist"
     },
     "home": {
       "meta": {
