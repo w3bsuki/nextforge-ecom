@@ -58,35 +58,35 @@ const topSellers = [
 
 export function TopSellers() {
   return (
-    <div className="flex flex-col items-center mb-6 animate-in slide-in-from-bottom-4 duration-500">
-      <div className="flex justify-center mb-2">
-        <Badge vari'slide-in-fromnbottoma4unded-flex full bg-whiflex col itemsccenter border-prima'y/30 px-4 text-sm font-medium text-primary">
-          Top Sellers'mb-2 '
-        </Badge>'border-primary/30 px4 fontmediumtextbackdropblursm'
+    <div className="slide-in-from-bottom-4 mb-6 flex animate-in flex-col items-center duration-500">
+      <div className="mb-2 flex justify-center">
+        <Badge variant="secondary">Top Sellers</Badge>
       </div>
 
-      <TooltipProvider
-  delayDuration={200}>
-        <div className="flex -space-x-2">
+      <TooltipProvider delayDuration={200}>
+        <div className="-space-x-2 flex">
           {topSellers.map((seller) => (
-            <Tooltip ke'ler.id}> flex'
+            <Tooltip key={seller.id}>
               <TooltipTrigger asChild>
-                <div className="relative group">
-                  <Avatar className="h-12 w-12 border-2 border-background transition-transform hover:scale-110 hover:z-10">
-                    <AvatarImag'group  src={se'atar} alt={seller.name} />
-                    <AvatarFallback>'seller.name.slice(0, 2)}</AvatarFallback>hover:z-10 '
+                <div className="group relative">
+                  <Avatar className="h-12 w-12 border-2 border-background transition-transform hover:z-10 hover:scale-110">
+                    <AvatarImage src={seller.avatar} alt={seller.name} />
+                    <AvatarFallback>{seller.name.slice(0, 2)}</AvatarFallback>
                   </Avatar>
-                  <div className="absolute -bottom-1 -right-1 bg-yellow-400 rounded-full h-5 w-5 flex items-center justify-center ring-2 ring-background shadow-sm">
-                    <Star className="h-3 w-3 text-white fill-yellow-400 stroke-[2.5]" />
-                  </div>'absoluteflexrounded-full bg-yellow-400 shadow-sm '
-                </div>'text-white' 
+                  <div className="-bottom-1 -right-1 absolute flex h-5 w-5 items-center justify-center rounded-full bg-yellow-400 shadow-sm ring-2 ring-background">
+                    <Star className="h-3 w-3 fill-yellow-400 stroke-[2.5] text-white" />
+                  </div>
+                </div>
               </TooltipTrigger>
-              <TooltipContent side="bottom" className="bg-white/95 backdrop-blur-sm border-border shadow-md">
+              <TooltipContent
+                side="bottom"
+                className="border-border bg-white/95 shadow-md backdrop-blur-sm"
+              >
                 <div className="flex flex-col items-center gap-1 p-1">
-                  <p className="font-medium">{seller.n'border-border me}</p>shadow-md '
-                  <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <p className="font-medium">{seller.name}</p>
+                  <div className="flex items-center gap-1 text-muted-foreground text-xs">
                     <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-                    <span>{seller'rating}</span>muted-foregroundxs'
+                    <span>{seller.rating}</span>
                     <span className="mx-1">•</span>
                     <span>{seller.sales} sales</span>
                   </div>
@@ -96,6 +96,6 @@ export function TopSellers() {
           ))}
         </div>
       </TooltipProvider>
-  </div>
-  )
+    </div>
+  );
 }
