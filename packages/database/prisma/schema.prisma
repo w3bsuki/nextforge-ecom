@@ -1,0 +1,275 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  output          = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User account model - supports both personal and business accounts
+model User {
+  id                  String   @id @default(cuid())
+  email               String   @unique
+  name                String?
+  username            String?  @unique
+  avatar              String?
+  bio                 String?  @db.Text
+  isVerified          Boolean  @default(false)
+  isBusiness          Boolean  @default(false)
+  businessName        String?
+  businessLogo        String?
+  businessDescription String?  @db.Text
+  businessWebsite     String?
+  location            String?
+  phoneNumber         String?
+  joinedAt            DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  // Relations
+  products        Product[]
+  orders          Order[]
+  reviews         Review[]           @relation("reviewCreator")
+  receivedReviews Review[]           @relation("reviewReceiver")
+  ratings         Float              @default(0)
+  ratingsCount    Int                @default(0)
+  wishlist        Wishlist?
+  notifications   Notification[]
+  conversations   UserConversation[]
+  messages        Message[]
+}
+
+// Product categories
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  image       String?
+  slug        String    @unique
+  parentId    String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([parentId])
+}
+
+// Product condition enum
+enum Condition {
+  NEW_WITH_TAGS
+  NEW_WITHOUT_TAGS
+  LIKE_NEW
+  GENTLY_USED
+  WELL_WORN
+  VINTAGE
+}
+
+// Products listing
+model Product {
+  id          String    @id @default(cuid())
+  name        String
+  description String?   @db.Text
+  price       Float
+  salePrice   Float?
+  onSale      Boolean   @default(false)
+  images      String[]
+  condition   Condition
+  size        String?
+  color       String?
+  brand       String?
+  gender      String?
+  material    String?
+  isAvailable Boolean   @default(true)
+  isFeatured  Boolean   @default(false)
+  viewCount   Int       @default(0)
+  stock       Int       @default(1)
+
+  // Relations
+  seller     User           @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  sellerId   String
+  category   Category       @relation(fields: [categoryId], references: [id])
+  categoryId String
+  reviews    Review[]
+  tags       ProductTag[]
+  wishlisted WishlistItem[]
+  orderItems OrderItem[]
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sellerId])
+  @@index([categoryId])
+}
+
+// Product tags for better search
+model ProductTag {
+  id        String   @id @default(cuid())
+  name      String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  createdAt DateTime @default(now())
+
+  @@unique([productId, name])
+  @@index([productId])
+}
+
+// User wishlists
+model Wishlist {
+  id        String         @id @default(cuid())
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String         @unique
+  items     WishlistItem[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model WishlistItem {
+  id         String   @id @default(cuid())
+  wishlist   Wishlist @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
+  wishlistId String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId  String
+  addedAt    DateTime @default(now())
+
+  @@unique([wishlistId, productId])
+  @@index([wishlistId])
+  @@index([productId])
+}
+
+// Order status enum
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+// Orders
+model Order {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique
+  user            User        @relation(fields: [userId], references: [id])
+  userId          String
+  items           OrderItem[]
+  status          OrderStatus @default(PENDING)
+  totalAmount     Float
+  shippingAddress String?     @db.Text
+  shippingMethod  String?
+  trackingNumber  String?
+  paymentIntentId String?
+  isPaid          Boolean     @default(false)
+  paidAt          DateTime?
+  notes           String?     @db.Text
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([userId])
+}
+
+// Order items
+model OrderItem {
+  id         String  @id @default(cuid())
+  order      Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId    String
+  product    Product @relation(fields: [productId], references: [id])
+  productId  String
+  seller     String // Store sellerId directly to avoid complex relations
+  name       String
+  price      Float
+  quantity   Int     @default(1)
+  size       String?
+  color      String?
+  totalPrice Float
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+// User reviews
+model Review {
+  id         String   @id @default(cuid())
+  product    Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productId  String?
+  rating     Float    @default(0)
+  comment    String?  @db.Text
+  creator    User     @relation("reviewCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  creatorId  String
+  receiver   User?    @relation("reviewReceiver", fields: [receiverId], references: [id], onDelete: SetNull)
+  receiverId String?
+  isVisible  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([productId])
+  @@index([creatorId])
+  @@index([receiverId])
+}
+
+// Messaging system
+model Conversation {
+  id           String             @id @default(cuid())
+  participants UserConversation[]
+  messages     Message[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+}
+
+model UserConversation {
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId         String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+  joinedAt       DateTime     @default(now())
+
+  @@id([userId, conversationId])
+  @@index([userId])
+  @@index([conversationId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  senderId       String
+  content        String       @db.Text
+  isRead         Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+  @@index([senderId])
+}
+
+// Notification system
+enum NotificationType {
+  NEW_ORDER
+  ORDER_STATUS_CHANGE
+  NEW_REVIEW
+  NEW_FOLLOWER
+  PRICE_DROP
+  SYSTEM_MESSAGE
+  NEW_MESSAGE
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  type      NotificationType
+  title     String
+  message   String
+  isRead    Boolean          @default(false)
+  data      Json? // Additional data like orderId, productId, etc.
+  createdAt DateTime         @default(now())
+
+  @@index([userId])
+}

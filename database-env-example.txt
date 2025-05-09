@@ -1,0 +1,2 @@
+# Database - replace with your Neon connection string
+DATABASE_URL="postgresql://username:password@ep-cool-name-12345.region.aws.neon.tech/neondb" 
