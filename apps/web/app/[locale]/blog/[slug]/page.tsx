@@ -52,12 +52,12 @@ const BlogPost = async ({ params }: BlogPostProperties) => {
   const { slug } = await params;
 
   return (
-    <Feed queries={[blog.postQuery(slug)]}>
+    <Feed queries={[blog.getPost(slug)]}>
       {/* biome-ignore lint/suspicious/useAwait: "Server Actions must be async" */}
       {async ([data]) => {
         'use server';
 
-        const page = data.blog.posts.item;
+        const page = data;
 
         if (!page) {
           notFound();
