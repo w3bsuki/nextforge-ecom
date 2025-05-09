@@ -376,6 +376,9 @@ importers:
       '@repo/cms':
         specifier: workspace:*
         version: link:../../packages/cms
+      '@repo/database':
+        specifier: workspace:*
+        version: link:../../packages/database
       '@repo/design-system':
         specifier: workspace:*
         version: link:../../packages/design-system
