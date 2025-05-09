@@ -1,7 +1,7 @@
 // Export components
 export { MockFeed } from './components/mock-feed';
 export { Toolbar } from './components/toolbar';
-export { default as Feed, FeedComponent } from './components/feed';
+export { Feed } from './components/feed';
 
 // Mock data for legal pages
 export const legal = {
