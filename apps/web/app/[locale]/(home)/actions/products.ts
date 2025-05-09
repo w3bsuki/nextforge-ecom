@@ -1,14 +1,19 @@
 'use server';
 
-import { z } from 'zod';
 import { database } from '@repo/database';
+import type { User } from '@repo/database';
 import { revalidatePath } from 'next/cache';
+import { z } from 'zod';
 
 // Simplified version of the product schema
 const ProductSchema = z.object({
-  name: z.string().min(3, { message: 'Product name must be at least 3 characters.' }),
+  name: z
+    .string()
+    .min(3, { message: 'Product name must be at least 3 characters.' }),
   description: z.string().optional(),
-  price: z.coerce.number().positive({ message: 'Price must be a positive number.' }),
+  price: z.coerce
+    .number()
+    .positive({ message: 'Price must be a positive number.' }),
   images: z.array(z.string().url({ message: 'Invalid image URL.' })).optional(),
   condition: z.enum([
     'NEW_WITH_TAGS',
@@ -16,7 +21,7 @@ const ProductSchema = z.object({
     'LIKE_NEW',
     'GENTLY_USED',
     'WELL_WORN',
-    'VINTAGE'
+    'VINTAGE',
   ]),
   size: z.string().optional(),
   brand: z.string().optional(),
@@ -41,7 +46,7 @@ export type CreateProductState = {
 
 export async function createProduct(
   prevState: CreateProductState,
-  formData: FormData,
+  formData: FormData
 ): Promise<CreateProductState> {
   try {
     // For now, we'll use a mock user ID until authentication is set up
@@ -52,7 +57,7 @@ export async function createProduct(
     const imageEntries = Array.from(formData.entries())
       .filter(([key]) => key.startsWith('image-'))
       .map(([, value]) => value as string)
-      .filter(url => url.trim() !== '');
+      .filter((url) => url.trim() !== '');
 
     const validatedFields = ProductSchema.safeParse({
       name: formData.get('name'),
@@ -66,38 +71,50 @@ export async function createProduct(
     });
 
     if (!validatedFields.success) {
-      console.error('Validation errors:', validatedFields.error.flatten().fieldErrors);
+      console.error(
+        'Validation errors:',
+        validatedFields.error.flatten().fieldErrors
+      );
       return {
         errors: validatedFields.error.flatten().fieldErrors,
         message: 'Failed to create product due to validation errors.',
-        success: false
+        success: false,
       };
     }
 
-    const { name, description, price, images, condition, size, brand, categoryId } = validatedFields.data;
+    const {
+      name,
+      description,
+      price,
+      images,
+      condition,
+      size,
+      brand,
+      categoryId,
+    } = validatedFields.data;
 
     // First, make sure the category exists
     const category = await database.category.findUnique({
-      where: { id: categoryId }
+      where: { id: categoryId },
     });
 
     if (!category) {
       return {
-        errors: { 
+        errors: {
           categoryId: ['Selected category does not exist.'],
-          general: ['Invalid category selection.'] 
+          general: ['Invalid category selection.'],
         },
         message: 'Failed to create product: category not found.',
-        success: false
+        success: false,
       };
     }
 
     // Create or find the user (this is a mock implementation)
-    let user;
+    let user: User | null;
     try {
       // Try to find the user first
       user = await database.user.findUnique({
-        where: { id: userId }
+        where: { id: userId },
       });
 
       // If user doesn't exist, create a mock user
@@ -107,8 +124,10 @@ export async function createProduct(
             id: userId,
             username: 'mockuser',
             name: 'Mock User',
-            avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop'
-          }
+            email: 'mockuser@example.com',
+            avatar:
+              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop',
+          },
         });
       }
     } catch (error) {
@@ -116,7 +135,7 @@ export async function createProduct(
       return {
         message: 'User error: Could not create or find user record.',
         errors: { general: ['Authentication error.'] },
-        success: false
+        success: false,
       };
     }
 
@@ -133,25 +152,25 @@ export async function createProduct(
           brand,
           category: { connect: { id: categoryId } },
           seller: { connect: { id: userId } },
-        }
+        },
       });
 
       console.log('Product created successfully:', createdProduct);
-      
+
       // Revalidate all relevant paths
       revalidatePath('/[locale]/(home)');
       revalidatePath('/[locale]/(home)/products');
-      
-      return { 
+
+      return {
         message: 'Product created successfully!',
-        success: true
+        success: true,
       };
     } catch (error) {
       console.error('Database Error:', error);
       return {
         message: 'Database Error: Failed to create product.',
         errors: { general: ['Something went wrong with the database.'] },
-        success: false
+        success: false,
       };
     }
   } catch (error) {
@@ -159,7 +178,7 @@ export async function createProduct(
     return {
       message: 'An unexpected error occurred.',
       errors: { general: ['Please try again later.'] },
-      success: false
+      success: false,
     };
   }
 }
@@ -173,10 +192,10 @@ export async function getProducts() {
         seller: true,
       },
       orderBy: {
-        createdAt: 'desc'
-      }
+        createdAt: 'desc',
+      },
     });
-    
+
     return products;
   } catch (error) {
     console.error('Error fetching products:', error);
@@ -193,4 +212,4 @@ export async function getCategories() {
     console.error('Error fetching categories:', error);
     return [];
   }
-} 
+}
