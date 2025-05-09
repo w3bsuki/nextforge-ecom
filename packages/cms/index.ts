@@ -1,6 +1,7 @@
 // Export components
 export { MockFeed } from './components/mock-feed';
 export { Toolbar } from './components/toolbar';
+export { default as Feed, FeedComponent } from './components/feed';
 
 // Mock data for legal pages
 export const legal = {
@@ -14,10 +15,10 @@ export const legal = {
           plainText: 'These are our terms of service...',
           json: {
             content: [],
-            toc: []
+            toc: [],
           },
-          readingTime: 2
-        }
+          readingTime: 2,
+        },
       },
       {
         _slug: 'privacy',
@@ -27,17 +28,17 @@ export const legal = {
           plainText: 'This is our privacy policy...',
           json: {
             content: [],
-            toc: []
+            toc: [],
           },
-          readingTime: 3
-        }
-      }
+          readingTime: 3,
+        },
+      },
     ];
   },
   getPost: async (slug: string) => {
     const posts = await legal.getPosts();
-    return posts.find(post => post._slug === slug) || null;
-  }
+    return posts.find((post) => post._slug === slug) || null;
+  },
 };
 
 // Mock data for blog posts
@@ -52,19 +53,19 @@ export const blog = {
           {
             _title: 'Jane Doe',
             avatar: { url: '', width: 0, height: 0, alt: '', blurDataURL: '' },
-            xUrl: ''
-          }
+            xUrl: '',
+          },
         ],
         categories: [{ _title: 'News' }],
         date: new Date().toISOString(),
-        image: { url: '', width: 0, height: 0, alt: '', blurDataURL: '' }
-      }
+        image: { url: '', width: 0, height: 0, alt: '', blurDataURL: '' },
+      },
     ];
   },
   getPost: async (slug: string) => {
     const posts = await blog.getPosts();
-    const post = posts.find(post => post._slug === slug) || null;
-    
+    const post = posts.find((post) => post._slug === slug) || null;
+
     if (post) {
       return {
         ...post,
@@ -72,19 +73,19 @@ export const blog = {
           plainText: 'This is a blog post...',
           json: {
             content: [],
-            toc: []
+            toc: [],
           },
-          readingTime: 2
-        }
+          readingTime: 2,
+        },
       };
     }
-    
+
     return null;
   },
   getLatestPost: async () => {
     const posts = await blog.getPosts();
     const post = posts[0];
-    
+
     if (post) {
       return {
         ...post,
@@ -92,13 +93,13 @@ export const blog = {
           plainText: 'This is a blog post...',
           json: {
             content: [],
-            toc: []
+            toc: [],
           },
-          readingTime: 2
-        }
+          readingTime: 2,
+        },
       };
     }
-    
+
     return null;
-  }
-}; 
+  },
+};
