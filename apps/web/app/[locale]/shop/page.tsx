@@ -1,44 +1,37 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
-import { ProductGrid } from '@/components/product-grid';
 import type { ProductCardProps } from '@/components/product-card';
-import { Input } from '@repo/design-system/components/ui/input';
-import { Button } from '@repo/design-system/components/ui/button';
-import { 
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@repo/design-system/components/ui/select';
-import { 
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-  SheetFooter,
-} from '@repo/design-system/components/ui/sheet';
+import { ProductGrid } from '@/components/product-grid';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@repo/design-system/components/ui/accordion';
-import { Checkbox } from '@repo/design-system/components/ui/checkbox';
-import { Slider } from '@repo/design-system/components/ui/slider';
 import { Badge } from '@repo/design-system/components/ui/badge';
-import { 
-  SearchIcon, 
-  FilterIcon, 
-  GridIcon, 
-  MenuIcon, 
-  SlidersHorizontal,
-  X
-} from 'lucide-react';
+import { Button } from '@repo/design-system/components/ui/button';
+import { Checkbox } from '@repo/design-system/components/ui/checkbox';
+import { Input } from '@repo/design-system/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@repo/design-system/components/ui/select';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@repo/design-system/components/ui/sheet';
+import { Slider } from '@repo/design-system/components/ui/slider';
+import { FilterIcon, GridIcon, MenuIcon, SearchIcon, X } from 'lucide-react';
+import { useParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 // Sample product data - Same as featured products
 const mockProducts: ProductCardProps[] = [
@@ -46,139 +39,163 @@ const mockProducts: ProductCardProps[] = [
     id: '1',
     name: 'Vintage Denim Jacket with Embroidered Patches',
     price: 129.99,
-    image: 'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?q=80&w=2787&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?q=80&w=2787&auto=format&fit=crop',
     sellerName: 'Vintage Vault',
-    sellerAvatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1522&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1522&auto=format&fit=crop',
     rating: 4.7,
     reviewCount: 128,
     isNew: true,
-    isFeatured: true
+    isFeatured: true,
   },
   {
     id: '2',
     name: 'Premium Cotton T-Shirt - Sustainable Collection',
     price: 39.99,
     originalPrice: 49.99,
-    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=2880&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=2880&auto=format&fit=crop',
     sellerName: 'EcoThreads',
-    sellerAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1374&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1374&auto=format&fit=crop',
     rating: 4.9,
     reviewCount: 213,
-    isSale: true
+    isSale: true,
   },
   {
     id: '3',
     name: 'Designer Leather Crossbody Bag',
     price: 199.99,
-    image: 'https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=2874&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=2874&auto=format&fit=crop',
     sellerName: 'LuxeFinds',
-    sellerAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1287&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1287&auto=format&fit=crop',
     rating: 4.6,
     reviewCount: 84,
-    isFeatured: true
+    isFeatured: true,
   },
   {
     id: '4',
     name: 'Handcrafted Gold Minimalist Earrings',
     price: 54.99,
     originalPrice: 74.99,
-    image: 'https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?q=80&w=2070&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1631729371254-42c2892f0e6e?q=80&w=2070&auto=format&fit=crop',
     sellerName: 'Artisan Jewelry',
-    sellerAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1528&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1528&auto=format&fit=crop',
     rating: 4.8,
     reviewCount: 156,
-    isSale: true
+    isSale: true,
   },
   {
     id: '5',
     name: 'Limited Edition Sneakers - Urban Series',
     price: 149.99,
-    image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=2787&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=2787&auto=format&fit=crop',
     sellerName: 'StreetKicks',
-    sellerAvatar: 'https://images.unsplash.com/photo-1531384441138-2736e62e0919?q=80&w=1374&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1531384441138-2736e62e0919?q=80&w=1374&auto=format&fit=crop',
     rating: 4.5,
     reviewCount: 92,
-    isNew: true
+    isNew: true,
   },
   {
     id: '6',
     name: 'Vintage Polaroid Camera - Fully Restored',
     price: 299.99,
-    image: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=2070&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=2070&auto=format&fit=crop',
     sellerName: 'RetroTech',
-    sellerAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1374&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1374&auto=format&fit=crop',
     rating: 4.9,
     reviewCount: 47,
-    isFeatured: true
+    isFeatured: true,
   },
   {
     id: '7',
     name: 'Linen Summer Dress with Embroidery',
     price: 85.99,
     originalPrice: 112.99,
-    image: 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?q=80&w=2034&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?q=80&w=2034&auto=format&fit=crop',
     sellerName: 'BohoChic',
-    sellerAvatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1522&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1522&auto=format&fit=crop',
     rating: 4.7,
     reviewCount: 109,
-    isSale: true
+    isSale: true,
   },
   {
     id: '8',
     name: 'Merino Wool Scarf - Handwoven',
     price: 49.99,
-    image: 'https://images.unsplash.com/photo-1520903304654-28bd128e4edd?q=80&w=2788&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1520903304654-28bd128e4edd?q=80&w=2788&auto=format&fit=crop',
     sellerName: 'Artisan Crafts',
-    sellerAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1528&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1528&auto=format&fit=crop',
     rating: 4.8,
     reviewCount: 73,
-    isNew: true
+    isNew: true,
   },
   {
     id: '9',
     name: 'Vintage High-Waisted Denim Jeans',
     price: 89.99,
-    image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1287&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1287&auto=format&fit=crop',
     sellerName: 'RetroFits',
-    sellerAvatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1522&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1522&auto=format&fit=crop',
     rating: 4.6,
     reviewCount: 128,
-    isNew: false
+    isNew: false,
   },
   {
     id: '10',
     name: 'Handmade Leather Wallet - Minimalist',
     price: 59.99,
     originalPrice: 79.99,
-    image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?q=80&w=2787&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1627123424574-724758594e93?q=80&w=2787&auto=format&fit=crop',
     sellerName: 'LeatherCraft',
-    sellerAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1374&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1374&auto=format&fit=crop',
     rating: 4.9,
     reviewCount: 85,
-    isSale: true
+    isSale: true,
   },
   {
     id: '11',
     name: 'Cashmere Sweater - Classic Fit',
     price: 149.99,
-    image: 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=1287&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=1287&auto=format&fit=crop',
     sellerName: 'LuxuryThreads',
-    sellerAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1528&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1528&auto=format&fit=crop',
     rating: 4.7,
     reviewCount: 93,
-    isNew: false
+    isNew: false,
   },
   {
     id: '12',
     name: 'Silk Headscarf - Floral Print',
     price: 39.99,
     originalPrice: 49.99,
-    image: 'https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?q=80&w=1287&auto=format&fit=crop',
+    image:
+      'https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?q=80&w=1287&auto=format&fit=crop',
     sellerName: 'SilkRoad',
-    sellerAvatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1522&auto=format&fit=crop',
+    sellerAvatar:
+      'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1522&auto=format&fit=crop',
     rating: 4.6,
     reviewCount: 76,
-    isSale: true
+    isSale: true,
   },
 ];
 
@@ -331,13 +348,13 @@ export default function ShopPage() {
 
   return (
     <div className="container mx-auto py-8 px-4 md:px-6">
-      <h1 className="text-3xl font-bold mb-8">Shop</h1>
-      
+      <h1 className'"text-3xl font-bolpx-4 d mb-op</h1>'
+      'mb8text3xl'
       {/* Search and filter header */}
       <div className="flex flex-col md:flex-row gap-4 mb-6">
-        <div className="relative flex-grow">
+        <div classNam'mb-6 ="relative flmd:flexrow'
           <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-          <Input
+          <Input'-translateyabsolutetopleft3 h4transform textmuted-foreground'
             className="pl-10"
             placeholder="Search for products, brands, or sellers..."
             value={searchTerm}
@@ -350,7 +367,7 @@ export default function ShopPage() {
             <SheetTrigger asChild>
               <Button variant="outline" className="flex items-center gap-2">
                 <FilterIcon className="w-4 h-4" />
-                <span className="hidden sm:inline">Filters</span>
+                <span className="hidde'hsm:wnl'ne">Filters</span>
                 {activeFilters.length > 0 && (
                   <Badge variant="secondary" className="ml-1">
                     {activeFilters.length}
@@ -367,7 +384,7 @@ export default function ShopPage() {
               </SheetHeader>
               
               <div className="py-6 space-y-6">
-                <Accordion type="multiple" defaultValue={['categories', 'condition', 'price']}>
+                <Accordion ty'space-y"mupy d'faultValue={['categories', 'condition', 'price']}>
                   {/* Categories */}
                   <AccordionItem value="categories">
                     <AccordionTrigger>Categories</AccordionTrigger>
@@ -383,7 +400,7 @@ export default function ShopPage() {
                             <label 
                               htmlFor={category.id}
                               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                            >
+                            >'font-medium '
                               {category.name}
                             </label>
                           </div>
@@ -407,7 +424,7 @@ export default function ShopPage() {
                             <label 
                               htmlFor={condition.id}
                               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                            >
+                            >'font-medium '
                               {condition.name}
                             </label>
                           </div>
@@ -431,11 +448,11 @@ export default function ShopPage() {
                         />
                         <div className="flex items-center justify-between">
                           <div className="border rounded-md px-2 py-1 w-24">
-                            ${priceRange[0]}
+                            ${priceRange['w-24border '
                           </div>
                           <div className="text-muted-foreground">to</div>
                           <div className="border rounded-md px-2 py-1 w-24">
-                            ${priceRange[1]}
+                            ${priceRange['w-24border '
                           </div>
                         </div>
                       </div>
@@ -465,14 +482,14 @@ export default function ShopPage() {
           </Select>
           
           <div className="border rounded-md flex">
-            <Button 
+            <Button 'flexborder'
               variant="ghost" 
               size="icon" 
               className={viewType === 'grid' ? 'bg-muted' : ''}
               onClick={() => setViewType('grid')}
             >
               <GridIcon className="w-4 h-4" />
-            </Button>
+            </Button>'hw'
             <Button 
               variant="ghost" 
               size="icon" 
@@ -480,7 +497,7 @@ export default function ShopPage() {
               onClick={() => setViewType('list')}
             >
               <MenuIcon className="w-4 h-4" />
-            </Button>
+            </Button>'hw'
           </div>
         </div>
       </div>
@@ -488,14 +505,14 @@ export default function ShopPage() {
       {/* Active filters */}
       {activeFilters.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-6">
-          {activeFilters.map((filter) => (
+          {activeFilter'mb-6 .map((filter) => ('
             <Badge key={filter} variant="secondary" className="px-3 py-1">
               {filter}
               <Button 
                 variant="ghost" 
                 size="icon" 
                 className="h-4 w-4 ml-1 p-0" 
-                onClick={() => removeFilter(filter)}
+                onClick={('ml-1  => remoter'filter)}
               >
                 <X className="h-3 w-3" />
               </Button>
@@ -516,7 +533,7 @@ export default function ShopPage() {
       <ProductGrid 
         products={filteredProducts} 
         isLoading={isLoading} 
-        columns={viewType === 'grid' ? 4 : 1}
+        columns={viewType === 'grid' ? 4 : 2}
       />
     </div>
   );
