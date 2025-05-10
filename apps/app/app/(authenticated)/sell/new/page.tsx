@@ -1,6 +1,6 @@
 import { auth } from '@repo/auth/server';
 import { notFound } from 'next/navigation';
-import { Header } from '../../../components/header';
+import { Header } from '../../components/header';
 import { Button } from '@repo/design-system/components/ui/button';
 import { Card, CardContent } from '@repo/design-system/components/ui/card';
 import { Input } from '@repo/design-system/components/ui/input';
