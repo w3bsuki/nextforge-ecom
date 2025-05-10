@@ -103,7 +103,7 @@ export async function createProduct(
       description,
       price,
       images: images ?? [],
-      condition: condition as Prisma.Condition, // Cast here if necessary, though z.nativeEnum should align
+      condition: condition as Condition, // Cast here if necessary, though z.nativeEnum should align
       size,
       brand,
       category: { connect: { id: categoryId } },
