@@ -163,7 +163,7 @@ export async function createProduct(
       // If we're in development, let's provide more context
       if (process.env.NODE_ENV !== 'production') {
         return {
-          message: `Database Error: ${error.message || 'Unknown error'}`,
+          message: `Database Error: ${(error as Error).message || 'Unknown error'}`,
           errors: { 
             general: [
               'There was an error connecting to the database.',
