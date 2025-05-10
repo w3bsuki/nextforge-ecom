@@ -228,55 +228,63 @@ export default function ShopPage() {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 500]);
   const [sortOption, setSortOption] = useState<string>('featured');
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
-  
-  const [filteredProducts, setFilteredProducts] = useState<ProductCardProps[]>([]);
+
+  const [filteredProducts, setFilteredProducts] = useState<ProductCardProps[]>(
+    []
+  );
   const [isLoading, setIsLoading] = useState(true);
 
   // Apply filters and search
   useEffect(() => {
     setIsLoading(true);
-    
+
     // Simulate API fetch delay
     const timer = setTimeout(() => {
       // In a real app, this would be handled by the backend
       let filtered = [...mockProducts];
-      
+
       // Apply search filter
       if (searchTerm) {
-        filtered = filtered.filter(product => 
-          product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          product.sellerName.toLowerCase().includes(searchTerm.toLowerCase())
+        filtered = filtered.filter(
+          (product) =>
+            product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            product.sellerName.toLowerCase().includes(searchTerm.toLowerCase())
         );
       }
-      
+
       // Track active filters for UI display
       const newActiveFilters: string[] = [];
-      
+
       // Apply category filters
       if (selectedCategories.length > 0) {
         // In a real app, products would have category IDs to filter by
         // This is just a mock implementation
-        newActiveFilters.push(...selectedCategories.map(cat => 
-          categories.find(c => c.id === cat)?.name || ''
-        ));
+        newActiveFilters.push(
+          ...selectedCategories.map(
+            (cat) => categories.find((c) => c.id === cat)?.name || ''
+          )
+        );
       }
-      
+
       // Apply condition filters
       if (selectedConditions.length > 0) {
         // In a real app, products would have condition properties to filter by
-        newActiveFilters.push(...selectedConditions.map(cond => 
-          conditions.find(c => c.id === cond)?.name || ''
-        ));
+        newActiveFilters.push(
+          ...selectedConditions.map(
+            (cond) => conditions.find((c) => c.id === cond)?.name || ''
+          )
+        );
       }
-      
+
       // Apply price range filter
       if (priceRange[0] > 0 || priceRange[1] < 500) {
-        filtered = filtered.filter(product => 
-          product.price >= priceRange[0] && product.price <= priceRange[1]
+        filtered = filtered.filter(
+          (product) =>
+            product.price >= priceRange[0] && product.price <= priceRange[1]
         );
         newActiveFilters.push(`Price: $${priceRange[0]} - $${priceRange[1]}`);
       }
-      
+
       // Apply sorting
       if (sortOption === 'price-low') {
         filtered.sort((a, b) => a.price - b.price);
@@ -289,19 +297,25 @@ export default function ShopPage() {
         filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
       }
       // If sortOption is 'featured', no special sorting is applied
-      
+
       setActiveFilters(newActiveFilters.filter(Boolean));
       setFilteredProducts(filtered);
       setIsLoading(false);
     }, 500); // Simulate loading delay
-    
+
     return () => clearTimeout(timer);
-  }, [searchTerm, selectedCategories, selectedConditions, priceRange, sortOption]);
+  }, [
+    searchTerm,
+    selectedCategories,
+    selectedConditions,
+    priceRange,
+    sortOption,
+  ]);
 
   const toggleCategory = (categoryId: string) => {
-    setSelectedCategories(prev => {
+    setSelectedCategories((prev) => {
       if (prev.includes(categoryId)) {
-        return prev.filter(id => id !== categoryId);
+        return prev.filter((id) => id !== categoryId);
       } else {
         return [...prev, categoryId];
       }
@@ -309,9 +323,9 @@ export default function ShopPage() {
   };
 
   const toggleCondition = (conditionId: string) => {
-    setSelectedConditions(prev => {
+    setSelectedConditions((prev) => {
       if (prev.includes(conditionId)) {
-        return prev.filter(id => id !== conditionId);
+        return prev.filter((id) => id !== conditionId);
       } else {
         return [...prev, conditionId];
       }
@@ -321,18 +335,22 @@ export default function ShopPage() {
   const removeFilter = (filter: string) => {
     // Find and remove the filter
     // This is a simplified implementation
-    const categoryMatch = categories.find(c => c.name === filter);
+    const categoryMatch = categories.find((c) => c.name === filter);
     if (categoryMatch) {
-      setSelectedCategories(prev => prev.filter(id => id !== categoryMatch.id));
+      setSelectedCategories((prev) =>
+        prev.filter((id) => id !== categoryMatch.id)
+      );
       return;
     }
-    
-    const conditionMatch = conditions.find(c => c.name === filter);
+
+    const conditionMatch = conditions.find((c) => c.name === filter);
     if (conditionMatch) {
-      setSelectedConditions(prev => prev.filter(id => id !== conditionMatch.id));
+      setSelectedConditions((prev) =>
+        prev.filter((id) => id !== conditionMatch.id)
+      );
       return;
     }
-    
+
     if (filter.startsWith('Price:')) {
       setPriceRange([0, 500]);
     }
@@ -347,27 +365,26 @@ export default function ShopPage() {
   };
 
   return (
-    <div className="container mx-auto py-8 px-4 md:px-6">
-      <h1 className'"text-3xl font-bolpx-4 d mb-op</h1>'
-      'mb8text3xl'
+    <div className="container mx-auto px-4 py-8 md:px-6">
+      <h1 className="mb-8 font-bold text-3xl">Shop Products</h1>
       {/* Search and filter header */}
-      <div className="flex flex-col md:flex-row gap-4 mb-6">
-        <div classNam'mb-6 ="relative flmd:flexrow'
-          <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-          <Input'-translateyabsolutetopleft3 h4transform textmuted-foreground'
+      <div className="mb-6 flex flex-col gap-4 md:flex-row">
+        <div className="relative flex md:flex-row">
+          <SearchIcon className="-translate-y-1/2 absolute top-1/2 left-3 h-4 w-4 transform text-muted-foreground" />
+          <Input
             className="pl-10"
             placeholder="Search for products, brands, or sellers..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        
+
         <div className="flex gap-2">
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" className="flex items-center gap-2">
-                <FilterIcon className="w-4 h-4" />
-                <span className="hidde'hsm:wnl'ne">Filters</span>
+                <FilterIcon className="h-4 w-4" />
+                <span className="hidden sm:inline">Filters</span>
                 {activeFilters.length > 0 && (
                   <Badge variant="secondary" className="ml-1">
                     {activeFilters.length}
@@ -382,25 +399,30 @@ export default function ShopPage() {
                   Refine your search with these filters
                 </SheetDescription>
               </SheetHeader>
-              
-              <div className="py-6 space-y-6">
-                <Accordion ty'space-y"mupy d'faultValue={['categories', 'condition', 'price']}>
+
+              <div className="space-y-6 py-6">
+                <Accordion type="single" collapsible>
                   {/* Categories */}
-                  <AccordionItem value="categories">
+                  <AccordionItem value="item-1">
                     <AccordionTrigger>Categories</AccordionTrigger>
                     <AccordionContent>
                       <div className="space-y-2 pt-2">
                         {categories.map((category) => (
-                          <div key={category.id} className="flex items-center space-x-2">
-                            <Checkbox 
-                              id={category.id} 
+                          <div
+                            key={category.id}
+                            className="flex items-center space-x-2"
+                          >
+                            <Checkbox
+                              id={category.id}
                               checked={selectedCategories.includes(category.id)}
-                              onCheckedChange={() => toggleCategory(category.id)}
+                              onCheckedChange={() =>
+                                toggleCategory(category.id)
+                              }
                             />
-                            <label 
+                            <label
                               htmlFor={category.id}
-                              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                            >'font-medium '
+                              className="font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                            >
                               {category.name}
                             </label>
                           </div>
@@ -408,23 +430,30 @@ export default function ShopPage() {
                       </div>
                     </AccordionContent>
                   </AccordionItem>
-                  
+
                   {/* Condition */}
-                  <AccordionItem value="condition">
+                  <AccordionItem value="item-2">
                     <AccordionTrigger>Condition</AccordionTrigger>
                     <AccordionContent>
                       <div className="space-y-2 pt-2">
                         {conditions.map((condition) => (
-                          <div key={condition.id} className="flex items-center space-x-2">
-                            <Checkbox 
-                              id={condition.id} 
-                              checked={selectedConditions.includes(condition.id)}
-                              onCheckedChange={() => toggleCondition(condition.id)}
+                          <div
+                            key={condition.id}
+                            className="flex items-center space-x-2"
+                          >
+                            <Checkbox
+                              id={condition.id}
+                              checked={selectedConditions.includes(
+                                condition.id
+                              )}
+                              onCheckedChange={() =>
+                                toggleCondition(condition.id)
+                              }
                             />
-                            <label 
+                            <label
                               htmlFor={condition.id}
-                              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                            >'font-medium '
+                              className="font-medium text-sm leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                            >
                               {condition.name}
                             </label>
                           </div>
@@ -432,27 +461,29 @@ export default function ShopPage() {
                       </div>
                     </AccordionContent>
                   </AccordionItem>
-                  
+
                   {/* Price Range */}
-                  <AccordionItem value="price">
+                  <AccordionItem value="item-3">
                     <AccordionTrigger>Price Range</AccordionTrigger>
                     <AccordionContent>
                       <div className="space-y-6 pt-2">
-                        <Slider 
-                          defaultValue={[0, 500]} 
-                          min={0} 
-                          max={500} 
+                        <Slider
+                          defaultValue={[0, 500]}
+                          min={0}
+                          max={500}
                           step={10}
                           value={priceRange}
-                          onValueChange={(value) => setPriceRange(value as [number, number])}
+                          onValueChange={(value) =>
+                            setPriceRange(value as [number, number])
+                          }
                         />
                         <div className="flex items-center justify-between">
-                          <div className="border rounded-md px-2 py-1 w-24">
-                            ${priceRange['w-24border '
+                          <div className="w-24 rounded-md border px-2 py-1">
+                            ${priceRange[0]}
                           </div>
                           <div className="text-muted-foreground">to</div>
-                          <div className="border rounded-md px-2 py-1 w-24">
-                            ${priceRange['w-24border '
+                          <div className="w-24 rounded-md border px-2 py-1">
+                            ${priceRange[1]}
                           </div>
                         </div>
                       </div>
@@ -460,14 +491,16 @@ export default function ShopPage() {
                   </AccordionItem>
                 </Accordion>
               </div>
-              
+
               <SheetFooter>
-                <Button variant="outline" onClick={clearAllFilters}>Reset All</Button>
+                <Button variant="outline" onClick={clearAllFilters}>
+                  Reset All
+                </Button>
                 <Button>Apply Filters</Button>
               </SheetFooter>
             </SheetContent>
           </Sheet>
-          
+
           <Select value={sortOption} onValueChange={setSortOption}>
             <SelectTrigger className="w-auto min-w-[140px]">
               <SelectValue placeholder="Sort by" />
@@ -480,61 +513,61 @@ export default function ShopPage() {
               <SelectItem value="rating">Rating</SelectItem>
             </SelectContent>
           </Select>
-          
-          <div className="border rounded-md flex">
-            <Button 'flexborder'
-              variant="ghost" 
-              size="icon" 
+
+          <div className="flex rounded-md border">
+            <Button
+              variant="ghost"
+              size="icon"
               className={viewType === 'grid' ? 'bg-muted' : ''}
               onClick={() => setViewType('grid')}
             >
-              <GridIcon className="w-4 h-4" />
-            </Button>'hw'
-            <Button 
-              variant="ghost" 
-              size="icon" 
+              <GridIcon className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
               className={viewType === 'list' ? 'bg-muted' : ''}
               onClick={() => setViewType('list')}
             >
-              <MenuIcon className="w-4 h-4" />
-            </Button>'hw'
+              <MenuIcon className="h-4 w-4" />
+            </Button>
           </div>
         </div>
       </div>
-      
+
       {/* Active filters */}
       {activeFilters.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-6">
-          {activeFilter'mb-6 .map((filter) => ('
+        <div className="mb-6 flex flex-wrap gap-2">
+          {activeFilters.map((filter) => (
             <Badge key={filter} variant="secondary" className="px-3 py-1">
               {filter}
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="h-4 w-4 ml-1 p-0" 
-                onClick={('ml-1  => remoter'filter)}
+              <Button
+                variant="ghost"
+                size="icon"
+                className="ml-1 h-4 w-4 p-0"
+                onClick={() => removeFilter(filter)}
               >
                 <X className="h-3 w-3" />
               </Button>
             </Badge>
           ))}
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            className="h-7 text-xs" 
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-7 text-xs"
             onClick={clearAllFilters}
           >
             Clear All
           </Button>
         </div>
       )}
-      
+
       {/* Product grid */}
-      <ProductGrid 
-        products={filteredProducts} 
-        isLoading={isLoading} 
+      <ProductGrid
+        products={filteredProducts}
+        isLoading={isLoading}
         columns={viewType === 'grid' ? 4 : 2}
       />
     </div>
   );
-} 
+}

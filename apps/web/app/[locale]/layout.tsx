@@ -26,7 +26,7 @@ const RootLayout = async ({ children, params }: RootLayoutProperties) => {
       className={cn(fonts, 'scroll-smooth')}
       suppressHydrationWarning
     >
-      <body>
+      <body className="overflow-x-hidden">
         <DesignSystemProvider>
           <Header dictionary={dictionary} />
           {children}
