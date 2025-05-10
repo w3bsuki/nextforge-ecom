@@ -1,3 +1,16 @@
+import {
+  ShoppingBag as ShoppingBagIcon,
+  User as UserIcon,
+  Tag as TagIcon,
+  Settings2 as Settings2Icon,
+  Users as UsersIcon,
+  LifeBuoy as LifeBuoyIcon,
+  Send as SendIcon,
+  Star as StarIcon,
+  Clock as ClockIcon,
+  MessageCircle as MessageCircleIcon
+} from 'lucide-react';
+
 const data = {
   user: {
     name: 'shadcn',
