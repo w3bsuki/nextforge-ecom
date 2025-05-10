@@ -23,14 +23,15 @@ import {
   Users
 } from 'lucide-react';
 
-interface PageProps {
-  params: {
+type PageProps = {
+  params: Promise<{
     id: string;
-  };
-}
+  }>;
+};
 
 // Product detail page with mobile-first approach
 export default async function ProductPage({ params }: PageProps) {
+  const { id } = await params;
   const { userId } = await auth();
 
   if (!userId) {
@@ -39,7 +40,7 @@ export default async function ProductPage({ params }: PageProps) {
 
   // Mock product data - in a real app this would come from an API or database
   const product = {
-    id: params.id,
+    id,
     name: 'Vintage Levi\'s Denim Jacket - Perfect Condition',
     price: 79.99,
     originalPrice: 120.00,
