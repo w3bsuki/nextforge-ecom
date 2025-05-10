@@ -23,14 +23,14 @@ import {
   Users
 } from 'lucide-react';
 
-type ProductPageProps = {
+interface PageProps {
   params: {
     id: string;
   };
-};
+}
 
 // Product detail page with mobile-first approach
-export default async function ProductPage({ params }: ProductPageProps) {
+export default async function ProductPage({ params }: PageProps) {
   const { userId } = await auth();
 
   if (!userId) {
