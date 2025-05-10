@@ -19,7 +19,8 @@ import {
   ArrowUpDown, 
   Heart,
   MessageCircle,
-  Star 
+  Star,
+  Share
 } from 'lucide-react';
 
 const title = 'Threadly - Buy & Sell Preloved Fashion';
@@ -123,7 +124,16 @@ const App = async () => {
     <>
       <Header pages={['Marketplace', 'Browse']} page="All Items">
         {env.LIVEBLOCKS_SECRET && (
-          <CollaborationProvider orgId={orgId} />
+          <CollaborationProvider orgId={orgId}>
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="icon">
+                <Share className="h-5 w-5" />
+              </Button>
+              <Button variant="ghost" size="icon">
+                <Heart className="h-5 w-5" />
+              </Button>
+            </div>
+          </CollaborationProvider>
         )}
       </Header>
       
