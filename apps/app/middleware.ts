@@ -4,8 +4,8 @@ import {
   noseconeOptions,
   noseconeOptionsWithToolbar,
 } from '@repo/security/middleware';
-import type { NextMiddleware, NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
+import type { NextRequest } from '@clerk/nextjs/server';
 import { env } from './env';
 
 // Create security headers response

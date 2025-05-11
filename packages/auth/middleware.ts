@@ -1,5 +1,5 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
-import type { NextMiddleware, NextRequest, NextResponse } from 'next/server';
+import type { NextFetchEvent, NextRequest, NextResponse } from '@clerk/nextjs/server';
 
 export type AuthMiddlewareConfig = {
   beforeAuth?: (request: NextRequest) => Promise<NextResponse | undefined> | NextResponse | undefined;
@@ -8,4 +8,4 @@ export type AuthMiddlewareConfig = {
 };
 
 export const authMiddleware = (config?: AuthMiddlewareConfig) => 
-  clerkMiddleware(config) as unknown as NextMiddleware;
+  clerkMiddleware(config) as any;

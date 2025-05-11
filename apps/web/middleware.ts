@@ -8,8 +8,8 @@ import {
   noseconeOptions,
   noseconeOptionsWithToolbar,
 } from '@repo/security/middleware';
-import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
+import type { NextRequest } from '@clerk/nextjs/server';
 
 export const config = {
   // matcher tells Next.js which routes to run the middleware on. This runs the
