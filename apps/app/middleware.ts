@@ -12,9 +12,7 @@ const securityHeaders = env.FLAGS_SECRET
   : noseconeMiddleware(noseconeOptions);
 
 export default authMiddleware({
-  beforeAuth: (req) => {
-    return securityHeaders(req);
-  },
+  beforeAuth: (req) => securityHeaders(req),
   publicRoutes: [
     '/',
     '/sign-in(.*)',
@@ -33,7 +31,7 @@ export default authMiddleware({
     '/sitemap.xml',
     '/robots.txt',
   ],
-}) as unknown as NextMiddleware;
+});
 
 export const config = {
   matcher: [
