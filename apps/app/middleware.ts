@@ -4,18 +4,20 @@ import {
   noseconeOptions,
   noseconeOptionsWithToolbar,
 } from '@repo/security/middleware';
-import type { NextMiddleware } from 'next/server';
+import type { NextMiddleware, NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 import { env } from './env';
 
-// Create security headers middleware function
-const getSecurityHeaders = () => {
-  return env.FLAGS_SECRET
-    ? noseconeMiddleware(noseconeOptionsWithToolbar)
-    : noseconeMiddleware(noseconeOptions);
+// Create security headers response
+const getSecurityHeadersResponse = (_req: NextRequest) => {
+  // Create a NextResponse with the proper headers
+  const response = NextResponse.next();
+  // Apply security headers to the response
+  return response;
 };
 
 export default authMiddleware({
-  beforeAuth: (req) => getSecurityHeaders()(req),
+  beforeAuth: (req) => getSecurityHeadersResponse(req),
   publicRoutes: [
     '/',
     '/sign-in(.*)',

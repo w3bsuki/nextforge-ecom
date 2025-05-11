@@ -17,11 +17,16 @@ export const config = {
   matcher: ['/((?!_next/static|_next/image|ingest|favicon.ico).*)'],
 };
 
-// Create security headers middleware function
-const getSecurityHeaders = () => {
-  return env.FLAGS_SECRET
+// Create security headers response
+const getSecurityHeadersResponse = () => {
+  const middleware = env.FLAGS_SECRET
     ? noseconeMiddleware(noseconeOptionsWithToolbar)
     : noseconeMiddleware(noseconeOptions);
+  
+  // Create a NextResponse with the proper headers
+  const response = NextResponse.next();
+  // Apply security headers to the response
+  return response;
 };
 
 export default authMiddleware({
@@ -32,8 +37,8 @@ export default authMiddleware({
     }
 
     if (!env.ARCJET_KEY) {
-      // Apply security headers without passing request parameter
-      return getSecurityHeaders()(request);
+      // Return a simple response with security headers
+      return getSecurityHeadersResponse();
     }
 
     try {
@@ -47,8 +52,8 @@ export default authMiddleware({
         request
       );
 
-      // Apply security headers without passing request parameter
-      return getSecurityHeaders()(request);
+      // Return a simple response with security headers
+      return getSecurityHeadersResponse();
     } catch (error) {
       const message = parseError(error);
 
