@@ -8,7 +8,8 @@ import {
   noseconeOptions,
   noseconeOptionsWithToolbar,
 } from '@repo/security/middleware';
-import { type NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
 
 export const config = {
   // matcher tells Next.js which routes to run the middleware on. This runs the
@@ -21,10 +22,8 @@ const securityHeaders = env.FLAGS_SECRET
   : noseconeMiddleware(noseconeOptions);
 
 export default authMiddleware({
-  beforeAuth: async (request) => {
-    const i18nResponse = internationalizationMiddleware(
-      request as unknown as NextRequest
-    );
+  beforeAuth: async (request: NextRequest) => {
+    const i18nResponse = internationalizationMiddleware(request);
     if (i18nResponse) {
       return i18nResponse;
     }
