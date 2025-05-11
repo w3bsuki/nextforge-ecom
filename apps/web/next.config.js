@@ -7,9 +7,6 @@
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@repo/ui'],
-  experimental: {
-    clientTraceMetadata: true,
-  },
   env: {
     SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING: '1',
   },

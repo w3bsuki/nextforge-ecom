@@ -1,5 +1,3 @@
-import * as Sentry from '@sentry/nextjs';
-
 // This function hooks into Next.js's request lifecycle
 export function onRequestError({
   request,
@@ -8,6 +6,6 @@ export function onRequestError({
   request: Request;
   error: Error;
 }) {
-  // This captures errors during server-side requests with proper context
-  Sentry.captureRequestError(error, request);
+  // Log error instead of using Sentry for now
+  console.error(`Request error: ${error.message}`, error);
 }

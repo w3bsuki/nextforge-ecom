@@ -1,43 +1,56 @@
-import arcjet, {
-  type ArcjetBotCategory,
-  type ArcjetWellKnownBot,
-  detectBot,
-  request,
-  shield,
-} from '@arcjet/next';
-import { keys } from './keys';
+// Simplified version without direct process checks
+// that's compatible with Edge Runtime
+export type ArcjetBotCategory = string;
+export type ArcjetWellKnownBot = string;
 
-const arcjetKey = keys().ARCJET_KEY;
-
-// Check if we're in Edge Runtime
-const isEdgeRuntime = typeof process === 'undefined' || process.release === undefined;
+// Safe check for Edge Runtime that doesn't use process directly
+const isEdgeRuntime =
+  typeof globalThis.process === 'undefined' ||
+  !('release' in globalThis.process);
 
 export const secure = async (
-  allow: (ArcjetWellKnownBot | ArcjetBotCategory)[],
-  sourceRequest?: Request
+  _allow: (ArcjetWellKnownBot | ArcjetBotCategory)[],
+  _sourceRequest?: Request
 ) => {
-  if (!arcjetKey || isEdgeRuntime) {
+  // No-op in Edge Runtime to avoid errors
+  if (isEdgeRuntime) {
     return;
   }
 
-  const base = arcjet({
-    // Get your site key from https://app.arcjet.com
-    key: arcjetKey,
-    // Identify the user by their IP address
-    characteristics: ['ip.src'],
-    rules: [
-      // Protect against common attacks with Arcjet Shield
-      shield({
-        // Will block requests. Use "DRY_RUN" to log only
-        mode: 'LIVE',
-      }),
-      // Other rules are added in different routes
-    ],
-  });
-
+  // Only import and use Arcjet in Node.js environment
   try {
-    const req = sourceRequest ?? (await request());
-    const aj = base.withRule(detectBot({ mode: 'LIVE', allow }));
+    // Dynamic import to avoid Edge Runtime errors
+    const {
+      default: arcjet,
+      detectBot,
+      shield,
+      request,
+    } = await import('@arcjet/next');
+    const { keys } = await import('./keys');
+
+    const arcjetKey = keys().ARCJET_KEY;
+
+    if (!arcjetKey) {
+      return;
+    }
+
+    const base = arcjet({
+      // Get your site key from https://app.arcjet.com
+      key: arcjetKey,
+      // Identify the user by their IP address
+      characteristics: ['ip.src'],
+      rules: [
+        // Protect against common attacks with Arcjet Shield
+        shield({
+          // Will block requests. Use "DRY_RUN" to log only
+          mode: 'LIVE',
+        }),
+        // Other rules are added in different routes
+      ],
+    });
+
+    const req = _sourceRequest ?? (await request());
+    const aj = base.withRule(detectBot({ mode: 'LIVE', allow: _allow }));
     const decision = await aj.protect(req);
 
     if (decision.isDenied()) {
@@ -56,9 +69,6 @@ export const secure = async (
       throw new Error('Access denied');
     }
   } catch (error) {
-    // Silently fail in Edge Runtime environments
-    if (!isEdgeRuntime) {
-      console.error('Arcjet error:', error);
-    }
+    console.error('Arcjet error:', error);
   }
 };
