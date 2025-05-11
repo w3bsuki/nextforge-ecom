@@ -7,12 +7,15 @@ import {
 import type { NextMiddleware } from 'next/server';
 import { env } from './env';
 
-const securityHeaders = env.FLAGS_SECRET
-  ? noseconeMiddleware(noseconeOptionsWithToolbar)
-  : noseconeMiddleware(noseconeOptions);
+// Create security headers middleware function
+const getSecurityHeaders = () => {
+  return env.FLAGS_SECRET
+    ? noseconeMiddleware(noseconeOptionsWithToolbar)
+    : noseconeMiddleware(noseconeOptions);
+};
 
 export default authMiddleware({
-  beforeAuth: (req) => securityHeaders(req),
+  beforeAuth: (req) => getSecurityHeaders()(req),
   publicRoutes: [
     '/',
     '/sign-in(.*)',
