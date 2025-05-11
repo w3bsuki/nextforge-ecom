@@ -3,15 +3,15 @@
   "globalDependencies": ["**/.env.*local"],
   "ui": "tui",
   "envMode": "loose",
-  "passThroughEnv": [
-    "SENTRY_AUTH_TOKEN",
-    "SENTRY_ORG",
-    "SENTRY_PROJECT",
-    "SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING"
-  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build", "test"],
+      "env": [
+        "SENTRY_AUTH_TOKEN",
+        "SENTRY_ORG",
+        "SENTRY_PROJECT",
+        "SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING"
+      ],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
