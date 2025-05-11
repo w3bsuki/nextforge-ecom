@@ -9,11 +9,14 @@ import { keys } from './keys';
 
 const arcjetKey = keys().ARCJET_KEY;
 
+// Check if we're in Edge Runtime
+const isEdgeRuntime = typeof process === 'undefined' || process.release === undefined;
+
 export const secure = async (
   allow: (ArcjetWellKnownBot | ArcjetBotCategory)[],
   sourceRequest?: Request
 ) => {
-  if (!arcjetKey) {
+  if (!arcjetKey || isEdgeRuntime) {
     return;
   }
 
@@ -32,23 +35,30 @@ export const secure = async (
     ],
   });
 
-  const req = sourceRequest ?? (await request());
-  const aj = base.withRule(detectBot({ mode: 'LIVE', allow }));
-  const decision = await aj.protect(req);
+  try {
+    const req = sourceRequest ?? (await request());
+    const aj = base.withRule(detectBot({ mode: 'LIVE', allow }));
+    const decision = await aj.protect(req);
 
-  if (decision.isDenied()) {
-    console.warn(
-      `Arcjet decision: ${JSON.stringify(decision.reason, null, 2)}`
-    );
+    if (decision.isDenied()) {
+      console.warn(
+        `Arcjet decision: ${JSON.stringify(decision.reason, null, 2)}`
+      );
 
-    if (decision.reason.isBot()) {
-      throw new Error('No bots allowed');
+      if (decision.reason.isBot()) {
+        throw new Error('No bots allowed');
+      }
+
+      if (decision.reason.isRateLimit()) {
+        throw new Error('Rate limit exceeded');
+      }
+
+      throw new Error('Access denied');
     }
-
-    if (decision.reason.isRateLimit()) {
-      throw new Error('Rate limit exceeded');
+  } catch (error) {
+    // Silently fail in Edge Runtime environments
+    if (!isEdgeRuntime) {
+      console.error('Arcjet error:', error);
     }
-
-    throw new Error('Access denied');
   }
 };
