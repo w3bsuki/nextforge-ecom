@@ -11,9 +11,29 @@ const securityHeaders = env.FLAGS_SECRET
   ? noseconeMiddleware(noseconeOptionsWithToolbar)
   : noseconeMiddleware(noseconeOptions);
 
-export default authMiddleware(() =>
-  securityHeaders()
-) as unknown as NextMiddleware;
+export default authMiddleware({
+  beforeAuth: (req) => {
+    return securityHeaders(req);
+  },
+  publicRoutes: [
+    '/',
+    '/sign-in(.*)',
+    '/sign-up(.*)',
+    '/api/webhooks(.*)',
+    '/legal(.*)',
+    '/blog(.*)',
+    '/contact',
+    '/products(.*)',
+    '/shop(.*)',
+  ],
+  ignoredRoutes: [
+    '/api/webhooks(.*)',
+    '/_next(.*)',
+    '/favicon.ico',
+    '/sitemap.xml',
+    '/robots.txt',
+  ],
+}) as unknown as NextMiddleware;
 
 export const config = {
   matcher: [
