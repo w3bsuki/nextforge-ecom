@@ -1,5 +1,6 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
-import type { NextRequest, NextResponse } from 'next/server';
+// Import from next types directly
+import type { NextRequest, NextResponse } from 'next/types';
 
 // Use a simple generic type approach to avoid complicated imports
 export type AuthMiddlewareConfig = {
