@@ -1,9 +1,9 @@
 import { env } from '@/env';
-import { auth } from '@repo/auth/server';
+import { auth, currentUser } from '@repo/auth/server';
 import { database } from '@repo/database';
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
-import { notFound } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Header } from './components/header';
@@ -114,17 +114,17 @@ const products = [
 ];
 
 const App = async () => {
-  const { orgId } = await auth();
+  const user = await currentUser();
 
-  if (!orgId) {
-    notFound();
+  if (!user) {
+    redirect('/sign-in');
   }
 
   return (
     <>
       <Header pages={['Marketplace', 'Browse']} page="All Items">
         {env.LIVEBLOCKS_SECRET && (
-          <CollaborationProvider orgId={orgId}>
+          <CollaborationProvider>
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="icon">
                 <Share className="h-5 w-5" />
