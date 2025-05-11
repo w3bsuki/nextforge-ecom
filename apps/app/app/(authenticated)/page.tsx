@@ -124,7 +124,7 @@ const App = async () => {
     <>
       <Header pages={['Marketplace', 'Browse']} page="All Items">
         {env.LIVEBLOCKS_SECRET && (
-          <CollaborationProvider>
+          <CollaborationProvider orgId={user.id}>
             <div className="flex items-center gap-2">
               <Button variant="ghost" size="icon">
                 <Share className="h-5 w-5" />

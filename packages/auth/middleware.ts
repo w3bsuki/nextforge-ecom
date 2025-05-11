@@ -1,4 +1,4 @@
-import { authMiddleware as clerkMiddleware } from '@clerk/nextjs/server';
+import { clerkMiddleware } from '@clerk/nextjs/server';
 
 export const authMiddleware = clerkMiddleware({
   publicRoutes: [
