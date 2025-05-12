@@ -1,11 +1,15 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
-import type { NextRequest } from 'next/server';
+import type { NextRequest, NextResponse } from 'next/server';
 
 // Use a simple generic type approach to avoid complicated imports
 export type AuthMiddlewareConfig = {
   beforeAuth?: (
     request: NextRequest
-  ) => Promise<Response | undefined> | Response | undefined;
+  ) =>
+    | Promise<Response | NextResponse | undefined>
+    | Response
+    | NextResponse
+    | undefined;
   publicRoutes?: string[];
   ignoredRoutes?: string[];
 };
