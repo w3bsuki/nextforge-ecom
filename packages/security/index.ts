@@ -21,7 +21,7 @@ const isEdgeRuntime =
   !('release' in globalThis.process);
 
 export const secure = async (
-  _allow: (ArcjetWellKnownBot | ArcjetBotCategory)[] = [],
+  _allow: Array<ArcjetBotCategory | ArcjetWellKnownBot> = [],
   _sourceRequest?: Request
 ) => {
   // No-op in Edge Runtime to avoid errors
