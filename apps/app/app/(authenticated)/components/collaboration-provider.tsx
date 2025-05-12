@@ -5,6 +5,13 @@ import { searchUsers } from '@/app/actions/users/search';
 import { Room } from '@repo/collaboration/room';
 import type { ReactNode } from 'react';
 
+interface IUserInfo {
+  name: string;
+  picture: string;
+  color: string;
+  [key: string]: string; // Add index signature for compatibility
+}
+
 export const CollaborationProvider = ({
   orgId,
   children,
@@ -12,14 +19,17 @@ export const CollaborationProvider = ({
   orgId: string;
   children: ReactNode;
 }) => {
-  const resolveUsers = async ({ userIds }: { userIds: string[] }) => {
+  const resolveUsers = async ({
+    userIds,
+  }: { userIds: string[] }): Promise<IUserInfo[]> => {
     const response = await getUsers(userIds);
 
     if ('error' in response) {
       throw new Error('Problem resolving users');
     }
 
-    return response.data;
+    // Cast the response data to IUserInfo[] to ensure compatibility
+    return response.data as IUserInfo[];
   };
 
   const resolveMentionSuggestions = async ({ text }: { text: string }) => {
