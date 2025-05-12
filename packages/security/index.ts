@@ -1,7 +1,19 @@
 // Simplified version without direct process checks
 // that's compatible with Edge Runtime
-export type ArcjetBotCategory = string;
-export type ArcjetWellKnownBot = string;
+export type ArcjetBotCategory =
+  | 'good_bot'
+  | 'search_engine'
+  | 'social_media'
+  | 'archive'
+  | 'analytics';
+
+export type ArcjetWellKnownBot =
+  | 'google'
+  | 'bing'
+  | 'yandex'
+  | 'baidu'
+  | 'duckduckgo'
+  | 'yahoo';
 
 // Safe check for Edge Runtime that doesn't use process directly
 const isEdgeRuntime =
@@ -9,7 +21,7 @@ const isEdgeRuntime =
   !('release' in globalThis.process);
 
 export const secure = async (
-  _allow: (ArcjetWellKnownBot | ArcjetBotCategory)[],
+  _allow: (ArcjetWellKnownBot | ArcjetBotCategory)[] = [],
   _sourceRequest?: Request
 ) => {
   // No-op in Edge Runtime to avoid errors
@@ -20,17 +32,18 @@ export const secure = async (
   // Only import and use Arcjet in Node.js environment
   try {
     // Dynamic import to avoid Edge Runtime errors
-    const {
-      default: arcjet,
-      detectBot,
-      shield,
-      request,
-    } = await import('@arcjet/next');
+    const arcjetModule = await import('@arcjet/next');
+    const arcjet = arcjetModule.default;
+    const detectBot = arcjetModule.detectBot;
+    const shield = arcjetModule.shield;
+    const request = arcjetModule.request;
+
     const { keys } = await import('./keys');
 
     const arcjetKey = keys().ARCJET_KEY;
 
     if (!arcjetKey) {
+      console.info('Arcjet key not provided. Bot detection skipped.');
       return;
     }
 
@@ -49,26 +62,38 @@ export const secure = async (
       ],
     });
 
-    const req = _sourceRequest ?? (await request());
-    const aj = base.withRule(detectBot({ mode: 'LIVE', allow: _allow }));
-    const decision = await aj.protect(req);
-
-    if (decision.isDenied()) {
-      console.warn(
-        `Arcjet decision: ${JSON.stringify(decision.reason, null, 2)}`
+    try {
+      const req = _sourceRequest ?? (await request());
+      const aj = base.withRule(
+        detectBot({
+          mode: 'LIVE',
+          allow: _allow,
+        })
       );
 
-      if (decision.reason.isBot()) {
-        throw new Error('No bots allowed');
-      }
+      const decision = await aj.protect(req);
 
-      if (decision.reason.isRateLimit()) {
-        throw new Error('Rate limit exceeded');
-      }
+      if (decision.isDenied()) {
+        console.warn(
+          `Arcjet decision: ${JSON.stringify(decision.reason, null, 2)}`
+        );
 
-      throw new Error('Access denied');
+        if (decision.reason?.isBot?.()) {
+          throw new Error('No bots allowed');
+        }
+
+        if (decision.reason?.isRateLimit?.()) {
+          throw new Error('Rate limit exceeded');
+        }
+
+        throw new Error('Access denied');
+      }
+    } catch (error) {
+      // Handle request-specific errors but don't fail the whole function
+      console.error('Arcjet request error:', error);
     }
   } catch (error) {
-    console.error('Arcjet error:', error);
+    // Handle module loading errors
+    console.error('Arcjet module error:', error);
   }
 };
