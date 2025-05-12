@@ -1,3 +1,7 @@
 import { initializeSentry } from '@repo/observability/client';
 
-initializeSentry();
+try {
+  initializeSentry();
+} catch (error) {
+  console.error('Failed to initialize Sentry for app client:', error);
+}

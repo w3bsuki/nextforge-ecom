@@ -4,12 +4,23 @@
 
 import * as Sentry from '@sentry/nextjs';
 
-Sentry.init({
-  dsn: process.env.SENTRY_DSN || '',
+// Only initialize if DSN is available
+const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN || '';
 
-  // Adjust this value in production, or use tracesSampler for greater control
-  tracesSampleRate: 1.0,
+if (dsn) {
+  try {
+    Sentry.init({
+      dsn,
 
-  // Only enable Sentry in production
-  enabled: process.env.NODE_ENV === 'production',
-});
+      // Adjust this value in production, or use tracesSampler for greater control
+      tracesSampleRate: 0.1,
+
+      // Only enable Sentry in production
+      enabled: process.env.NODE_ENV === 'production',
+    });
+  } catch (error) {
+    console.error('Failed to initialize Sentry edge:', error);
+  }
+} else {
+  console.info('Sentry DSN not provided. Edge initialization skipped.');
+}
