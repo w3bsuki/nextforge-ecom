@@ -50,7 +50,9 @@ export const authMiddleware = (config?: AuthMiddlewareConfig) => {
     }
 
     // Default to protecting the route
-    const authObject = await auth();
-    authObject.protect();
+    const { userId, redirectToSignIn } = await auth();
+    if (!userId) {
+      return redirectToSignIn();
+    }
   });
 };
