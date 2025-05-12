@@ -1,14 +1,9 @@
 import { authMiddleware } from '@repo/auth/middleware';
-import {
-  noseconeMiddleware,
-  noseconeOptions,
-  noseconeOptionsWithToolbar,
-} from '@repo/security/middleware';
-import { NextResponse, type NextRequest } from 'next/server';
-import { env } from './env';
+import {} from '@repo/security/middleware';
+import { type NextRequest, NextResponse } from 'next/server';
 
 // Create security headers response
-const getSecurityHeadersResponse = (_req: NextRequest) => {
+const getSecurityHeadersResponse = (req: NextRequest) => {
   // Create a NextResponse with the proper headers
   const response = NextResponse.next();
   // Apply security headers to the response
