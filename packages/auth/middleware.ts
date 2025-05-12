@@ -16,7 +16,7 @@ export type AuthMiddlewareConfig = {
 
 // Create a wrapper around clerkMiddleware to maintain our API
 export const authMiddleware = (config?: AuthMiddlewareConfig) => {
-  return clerkMiddleware((auth, req) => {
+  return clerkMiddleware(async (auth, req) => {
     // Apply beforeAuth logic if provided
     if (config?.beforeAuth) {
       const result = config.beforeAuth(req);
@@ -50,6 +50,7 @@ export const authMiddleware = (config?: AuthMiddlewareConfig) => {
     }
 
     // Default to protecting the route
-    auth().protect();
+    const authObject = await auth();
+    authObject.protect();
   });
 };
