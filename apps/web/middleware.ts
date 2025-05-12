@@ -8,7 +8,7 @@ import {
   noseconeOptions,
   noseconeOptionsWithToolbar,
 } from '@repo/security/middleware';
-import { NextResponse, type NextRequest } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
 export const config = {
   // matcher tells Next.js which routes to run the middleware on. This runs the
@@ -21,7 +21,7 @@ const getSecurityHeadersResponse = () => {
   const middleware = env.FLAGS_SECRET
     ? noseconeMiddleware(noseconeOptionsWithToolbar)
     : noseconeMiddleware(noseconeOptions);
-  
+
   // Create a NextResponse with the proper headers
   const response = NextResponse.next();
   // Apply security headers to the response
@@ -44,9 +44,9 @@ export default authMiddleware({
       await secure(
         [
           // See https://docs.arcjet.com/bot-protection/identifying-bots
-          'CATEGORY:SEARCH_ENGINE', // Allow search engines
-          'CATEGORY:PREVIEW', // Allow preview links to show OG images
-          'CATEGORY:MONITOR', // Allow uptime monitoring services
+          'search_engine', // Allow search engines
+          'good_bot', // Allow preview links to show OG images
+          'analytics', // Allow uptime monitoring services
         ],
         request
       );
@@ -67,10 +67,5 @@ export default authMiddleware({
     '/products(.*)',
     '/shop(.*)',
   ],
-  ignoredRoutes: [
-    '/_next(.*)',
-    '/favicon.ico',
-    '/sitemap.xml',
-    '/robots.txt',
-  ],
+  ignoredRoutes: ['/_next(.*)', '/favicon.ico', '/sitemap.xml', '/robots.txt'],
 });
