@@ -7,6 +7,7 @@ export const SignIn = () => (
         header: 'hidden',
       },
     }}
+    path="/sign-in"
     redirectUrl="/account"
     routing="path"
   />
