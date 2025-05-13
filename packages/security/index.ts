@@ -1,19 +1,5 @@
 // Simplified version without direct process checks
 // that's compatible with Edge Runtime
-export type ArcjetBotCategory =
-  | 'good_bot'
-  | 'search_engine'
-  | 'social_media'
-  | 'archive'
-  | 'analytics';
-
-export type ArcjetWellKnownBot =
-  | 'google'
-  | 'bing'
-  | 'yandex'
-  | 'baidu'
-  | 'duckduckgo'
-  | 'yahoo';
 
 // Safe check for Edge Runtime that doesn't use process directly
 const isEdgeRuntime =
@@ -67,7 +53,6 @@ export const secure = async (
       const aj = base.withRule(
         detectBot({
           mode: 'LIVE',
-          // Simply pass the string array directly without type casting
           allow: _allow,
         })
       );
