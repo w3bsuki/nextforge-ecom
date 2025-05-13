@@ -21,7 +21,7 @@ const isEdgeRuntime =
   !('release' in globalThis.process);
 
 export const secure = async (
-  _allow: ReadonlyArray<ArcjetBotCategory | ArcjetWellKnownBot> = [],
+  _allow: string[] = [],
   _sourceRequest?: Request
 ) => {
   // No-op in Edge Runtime to avoid errors
@@ -67,12 +67,8 @@ export const secure = async (
       const aj = base.withRule(
         detectBot({
           mode: 'LIVE',
-          // The type issue comes from Arcjet's typing not matching our own
-          // This is a safe cast as both types contain the same values
-          allow: _allow as unknown as (
-            | ArcjetWellKnownBot
-            | ArcjetBotCategory
-          )[],
+          // Simply pass the string array directly without type casting
+          allow: _allow,
         })
       );
 
