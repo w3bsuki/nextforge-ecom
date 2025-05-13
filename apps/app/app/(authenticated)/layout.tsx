@@ -14,7 +14,7 @@ type AppLayoutProperties = {
 
 const AppLayout = async ({ children }: AppLayoutProperties) => {
   if (env.ARCJET_KEY) {
-    await secure(['CATEGORY:PREVIEW']);
+    await secure(['good_bot']);
   }
 
   const user = await currentUser();
