@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { neon, neonConfig } from '@neondatabase/serverless';
+import { neonConfig } from '@neondatabase/serverless';
 import { PrismaNeon } from '@prisma/adapter-neon';
 import ws from 'ws';
 import { PrismaClient } from './generated/client';
@@ -15,11 +15,7 @@ neonConfig.webSocketConstructor = ws as unknown as typeof WebSocket;
 const connectionString = keys().DATABASE_URL;
 
 // Create the adapter with the neon connection configuration
-const adapter = new PrismaNeon({
-  connectionString,
-  // The driver property is used instead of client in the latest version
-  driver: neon(connectionString),
-});
+const adapter = new PrismaNeon({ connectionString });
 
 export const database = globalForPrisma.prisma || new PrismaClient({ adapter });
 
