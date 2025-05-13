@@ -11,7 +11,7 @@ export const Body = ({
     <RichText
       content={content}
       components={{
-        ul: ({ children, isTasksList, ...props }) => (
+        ul: ({ children, 'data-is-task-list': isTaskList, ...props }) => (
           <ul {...props}>{children}</ul>
         ),
         ...components,
