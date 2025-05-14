@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "next dev -p 4001 --turbopack",
     "build": "next build",
-    "build:vercel": "cd ../.. && pnpm turbo run build:web --filter=web... && cd apps/web && pnpm next build",
+    "build:vercel": "next build",
     "start": "next start",
     "analyze": "ANALYZE=true pnpm build",
     "clean": "git clean -xdf .cache .turbo dist node_modules",
