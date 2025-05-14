@@ -18,6 +18,55 @@ When deploying this project to Vercel, make sure to set up the following environ
    BASEHUB_TOKEN="bshb_pk_e7mef5bhffhack6ljzm20noald8nizq5g6209f84u3q3l3x3lh5qrkqv4cezte28"
    ```
 
+## Multi-Domain Setup (Web & App)
+
+For proper cross-domain authentication, you need to deploy the `/apps/web` and `/apps/app` directories as separate Vercel projects with their own domains.
+
+### Web App Deployment (/apps/web)
+
+1. Create a new Vercel project pointing to your repository with the following settings:
+   - **Root Directory**: `apps/web`
+   - **Build Command**: Ensure it's using the turbo build for web only
+
+2. Configure these environment variables for the Web project:
+
+   ```
+   NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+   NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+   NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=https://app.yourdomain.com/account
+   NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=https://app.yourdomain.com/account
+   ```
+
+### App Deployment (/apps/app)
+
+1. Create a new Vercel project pointing to your repository with the following settings:
+   - **Root Directory**: `apps/app`
+   - **Build Command**: Ensure it's using the turbo build for app only
+
+2. Configure these environment variables for the App project:
+
+   ```
+   NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+   NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+   NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/account
+   NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/account
+   ```
+
+### Clerk Cross-Domain Authentication
+
+1. In your [Clerk Dashboard](https://dashboard.clerk.dev):
+   - Go to your application
+   - Navigate to **Settings > Domains**
+   - Add both domains (web.yourdomain.com and app.yourdomain.com)
+   - Make sure to set proper CORS settings
+
+2. Apply the same Clerk environment variables to both projects:
+
+   ```
+   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key
+   CLERK_SECRET_KEY=your_secret_key
+   ```
+
 ## Setting Up Environment Variables in Vercel
 
 1. Go to your Vercel project dashboard

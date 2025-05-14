@@ -21,6 +21,26 @@
         ".react-email/**"
       ]
     },
+    "build:web": {
+      "dependsOn": ["^build"],
+      "env": [
+        "SENTRY_AUTH_TOKEN",
+        "SENTRY_ORG",
+        "SENTRY_PROJECT",
+        "SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING"
+      ],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "build:app": {
+      "dependsOn": ["^build"],
+      "env": [
+        "SENTRY_AUTH_TOKEN",
+        "SENTRY_ORG",
+        "SENTRY_PROJECT",
+        "SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING"
+      ],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
     "test": {
       "dependsOn": ["^test"]
     },

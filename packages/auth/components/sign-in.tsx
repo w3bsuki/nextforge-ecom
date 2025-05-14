@@ -1,6 +1,6 @@
 import { SignIn as ClerkSignIn } from '@clerk/nextjs';
 
-export const SignIn = () => (
+export const SignIn = ({ redirectUrl }: { redirectUrl?: string }) => (
   <ClerkSignIn
     appearance={{
       elements: {
@@ -8,7 +8,11 @@ export const SignIn = () => (
       },
     }}
     path="/sign-in"
-    redirectUrl="/account"
+    redirectUrl={
+      redirectUrl ||
+      process.env.NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL ||
+      '/account'
+    }
     routing="path"
   />
 );
