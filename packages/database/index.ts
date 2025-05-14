@@ -18,7 +18,7 @@ const connectionString = keys().DATABASE_URL;
 const sql = neon(connectionString);
 
 // Create the adapter with the neon client
-const adapter = new PrismaNeon({ driver: sql });
+const adapter = new PrismaNeon({ neon: sql });
 
 export const database = globalForPrisma.prisma || new PrismaClient({ adapter });
 
