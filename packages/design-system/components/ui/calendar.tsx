@@ -60,12 +60,11 @@ function Calendar({
         ...classNames,
       }}
       components={{
-        IconLeftButton: ({ className, ...props }) => (
-          <ChevronLeft className={cn("size-4", className)} {...props} />
-        ),
-        IconRightButton: ({ className, ...props }) => (
-          <ChevronRight className={cn("size-4", className)} {...props} />
-        ),
+        Chevron: ({ orientation }) => {
+          return orientation === 'left' 
+            ? <ChevronLeft className={cn("size-4")} />
+            : <ChevronRight className={cn("size-4")} />
+        }
       }}
       {...props}
     />
