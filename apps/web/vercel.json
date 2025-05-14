@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm build:vercel",
+  "buildCommand": "cd ../.. && pnpm vercel-build-web",
   "framework": "nextjs",
   "installCommand": "cd ../.. && pnpm install",
   "outputDirectory": ".next",

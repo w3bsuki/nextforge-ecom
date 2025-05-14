@@ -35,6 +35,10 @@ export const config: NextConfig = {
     ];
   },
 
+  experimental: {
+    outputFileTracingIgnores: ['**/generated/client/**/*'],
+  },
+
   webpack(config, { isServer }) {
     if (isServer) {
       config.plugins = config.plugins || [];

@@ -23,6 +23,9 @@ const nextConfig = {
   env: {
     SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING: '1',
   },
+  experimental: {
+    outputFileTracingIgnores: ['**/node_modules/**', '**/generated/client/**'],
+  },
 };
 
 module.exports = nextConfig;

@@ -4,9 +4,7 @@
   "bin": {
     "next-forge": "dist/index.js"
   },
-  "files": [
-    "dist/index.js"
-  ],
+  "files": ["dist/index.js"],
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
@@ -19,7 +17,9 @@
     "bump-deps": "npx npm-check-updates --deep -u -x react-day-picker && pnpm install",
     "bump-ui": "npx shadcn@latest add --all --overwrite -c packages/design-system",
     "migrate": "cd packages/database && npx prisma format && npx prisma generate && npx prisma db push",
-    "vercel-build": "cd packages/database && npx prisma generate --schema=./prisma/schema.prisma && cd ../.. && turbo build",
+    "vercel-build": "cross-env BASEHUB_TOKEN=bshb_pk_e7mef5bhffhack6ljzm20noald8nizq5g6209f84u3q3l3x3lh5qrkqv4cezte28 cd packages/database && npx prisma generate && cd ../.. && turbo build",
+    "vercel-build-web": "cross-env BASEHUB_TOKEN=bshb_pk_e7mef5bhffhack6ljzm20noald8nizq5g6209f84u3q3l3x3lh5qrkqv4cezte28 cd packages/database && npx prisma generate && cd ../.. && turbo build:web --filter=web...",
+    "vercel-build-app": "cross-env BASEHUB_TOKEN=bshb_pk_e7mef5bhffhack6ljzm20noald8nizq5g6209f84u3q3l3x3lh5qrkqv4cezte28 cd packages/database && npx prisma generate && cd ../.. && turbo build:app --filter=app...",
     "clean": "git clean -xdf node_modules"
   },
   "devDependencies": {

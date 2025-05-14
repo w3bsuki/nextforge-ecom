@@ -30,6 +30,7 @@ model User {
   phoneNumber         String?
   joinedAt            DateTime @default(now())
   updatedAt           DateTime @updatedAt
+  stripeId            String?
 
   // Relations
   products        Product[]
@@ -42,6 +43,8 @@ model User {
   notifications   Notification[]
   conversations   UserConversation[]
   messages        Message[]
+
+  @@map("users")
 }
 
 // Product categories
@@ -88,10 +91,10 @@ model Product {
   isFeatured  Boolean   @default(false)
   viewCount   Int       @default(0)
   stock       Int       @default(1)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
 
   // Relations
-  seller     User           @relation(fields: [sellerId], references: [id], onDelete: Cascade)
-  sellerId   String
   category   Category       @relation(fields: [categoryId], references: [id])
   categoryId String
   reviews    Review[]
@@ -103,8 +106,9 @@ model Product {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([sellerId])
+  @@index([userId])
   @@index([categoryId])
+  @@map("products")
 }
 
 // Product tags for better search
