@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "pnpm build:vercel",
   "framework": "nextjs",
-  "installCommand": "pnpm install",
+  "installCommand": "cd ../.. && pnpm install",
   "outputDirectory": ".next",
   "devCommand": "pnpm dev",
   "git": {
@@ -11,6 +11,10 @@
     }
   },
   "env": {
-    "BASEHUB_TOKEN": "bshb_pk_e7mef5bhffhack6ljzm20noald8nizq5g6209f84u3q3l3x3lh5qrkqv4cezte28"
+    "BASEHUB_TOKEN": "bshb_pk_e7mef5bhffhack6ljzm20noald8nizq5g6209f84u3q3l3x3lh5qrkqv4cezte28",
+    "NEXT_PUBLIC_CLERK_SIGN_IN_URL": "/sign-in",
+    "NEXT_PUBLIC_CLERK_SIGN_UP_URL": "/sign-up",
+    "NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL": "/account",
+    "NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL": "/account"
   }
 }

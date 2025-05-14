@@ -24,20 +24,42 @@
     "build:web": {
       "dependsOn": ["^build"],
       "env": [
+        "BASEHUB_TOKEN",
         "SENTRY_AUTH_TOKEN",
         "SENTRY_ORG",
         "SENTRY_PROJECT",
-        "SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING"
+        "SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING",
+        "DATABASE_URL",
+        "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+        "CLERK_SECRET_KEY"
+      ],
+      "inputs": [
+        "package.json",
+        "tsconfig.json",
+        "app/**",
+        "components/**",
+        "public/**"
       ],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "build:app": {
       "dependsOn": ["^build"],
       "env": [
+        "BASEHUB_TOKEN",
         "SENTRY_AUTH_TOKEN",
         "SENTRY_ORG",
         "SENTRY_PROJECT",
-        "SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING"
+        "SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING",
+        "DATABASE_URL",
+        "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+        "CLERK_SECRET_KEY"
+      ],
+      "inputs": [
+        "package.json",
+        "tsconfig.json",
+        "app/**",
+        "components/**",
+        "public/**"
       ],
       "outputs": [".next/**", "!.next/cache/**"]
     },
