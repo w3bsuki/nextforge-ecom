@@ -6,6 +6,10 @@ const isEdgeRuntime =
   typeof globalThis.process === 'undefined' ||
   !('release' in globalThis.process);
 
+// Add the type definitions at the top of the file
+type ArcjetWellKnownBot = string;
+type ArcjetBotCategory = string;
+
 export const secure = async (
   _allow: (ArcjetWellKnownBot | ArcjetBotCategory)[] = [],
   _sourceRequest?: Request
@@ -23,7 +27,6 @@ export const secure = async (
     const detectBot = arcjetModule.detectBot;
     const shield = arcjetModule.shield;
     const request = arcjetModule.request;
-    const { ArcjetWellKnownBot, ArcjetBotCategory } = arcjetModule;
 
     const { keys } = await import('./keys');
 
@@ -84,7 +87,3 @@ export const secure = async (
     console.error('Arcjet module error:', error);
   }
 };
-
-// Add the missing type imports at the top of the file
-type ArcjetWellKnownBot = string;
-type ArcjetBotCategory = string;
