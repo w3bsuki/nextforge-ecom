@@ -11,25 +11,25 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@repo/design-system/components/ui/navigation-menu';
-import { 
-  Menu, 
-  MoveRight, 
-  X, 
-  Search, 
-  ShoppingCart, 
-  Heart, 
-  User, 
-  Clock, 
-  ChevronDown as ChevronDownIcon
+import {
+  ChevronDown as ChevronDownIcon,
+  Clock,
+  Heart,
+  Menu,
+  MoveRight,
+  Search,
+  ShoppingCart,
+  User,
+  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
+import { Input } from '@repo/design-system/components/ui/input';
 import type { Dictionary } from '@repo/internationalization';
 import Image from 'next/image';
 import { LanguageSwitcher } from './language-switcher';
 import Logo from './logo.svg';
-import { Input } from '@repo/design-system/components/ui/input';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -112,6 +112,15 @@ export const Header = ({ dictionary }: HeaderProps) => {
   // Safely get category title with fallback for toLowerCase()
   const getCategoryTitle = (title: string) => {
     return title ? title.toLowerCase() : '';
+  };
+
+  // Safely handle app URL with fallback
+  const getAppUrl = () => {
+    try {
+      return env.NEXT_PUBLIC_APP_URL || 'http://localhost:4000';
+    } catch (error) {
+      return 'http://localhost:4000';
+    }
   };
 
   return (
@@ -231,7 +240,7 @@ export const Header = ({ dictionary }: HeaderProps) => {
                   <div className="w-[200px] p-2">
                     <NavigationMenuLink asChild>
                       <Link 
-                        href={`${env.NEXT_PUBLIC_APP_URL}/sign-in`}
+                        href={`${getAppUrl()}/sign-in`}
                         className="block select-none rounded-md p-2 hover:bg-transparent hover:border-black hover:border hover:text-primary"
                       >
                         {dictionary.web.header.signIn || 'Sign In'}
@@ -239,7 +248,7 @@ export const Header = ({ dictionary }: HeaderProps) => {
                     </NavigationMenuLink>
                     <NavigationMenuLink asChild>
                       <Link 
-                        href={`${env.NEXT_PUBLIC_APP_URL}/sign-up`}
+                        href={`${getAppUrl()}/sign-up`}
                         className="block select-none rounded-md p-2 hover:bg-transparent hover:border-black hover:border hover:text-primary"
                       >
                         {dictionary.web.header.signUp || 'Sign Up'}
@@ -270,7 +279,7 @@ export const Header = ({ dictionary }: HeaderProps) => {
               </div>
               <Input 
                 placeholder={dictionary.web.header.search || 'Search'} 
-                className="pl-9 h-9 rounded-full" 
+                className="pl-9 h-9 rounded-full"
               />
             </div>
             
@@ -331,14 +340,14 @@ export const Header = ({ dictionary }: HeaderProps) => {
               <p className="font-semibold text-sm mb-2">{dictionary.web.header.account || 'Account'}</p>
               <div className="flex flex-col gap-2">
                 <Link 
-                  href={`${env.NEXT_PUBLIC_APP_URL}/sign-in`}
+                  href={`${getAppUrl()}/sign-in`}
                   className="text-sm"
                   onClick={() => setOpen(false)}
                 >
                   {dictionary.web.header.signIn || 'Sign In'}
                 </Link>
                 <Link 
-                  href={`${env.NEXT_PUBLIC_APP_URL}/sign-up`}
+                  href={`${getAppUrl()}/sign-up`}
                   className="text-sm"
                   onClick={() => setOpen(false)}
                 >

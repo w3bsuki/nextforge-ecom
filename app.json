@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Next Forge Mobile",
+    "slug": "next-forge-mobile",
+    "version": "1.0.0",
+    "scheme": "nextforge",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nextforge.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.nextforge.mobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "next-forge-mobile"
+      }
+    },
+    "experiments": {
+      "tsconfigPaths": true
+    }
+  }
+}

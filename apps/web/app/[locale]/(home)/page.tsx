@@ -1,9 +1,11 @@
 import { Button } from '@repo/design-system/components/ui/button';
 import { showBetaFeature } from '@repo/feature-flags';
 import { getDictionary } from '@repo/internationalization';
+import type { Dictionary } from '@repo/internationalization';
 import { createMetadata } from '@repo/seo/metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { CategoriesCarousel } from './components/categories-carousel';
 import { CommunityShowcase } from './components/community-showcase';
 import { FeaturedCollections } from './components/featured-collections';
@@ -30,18 +32,23 @@ export const generateMetadata = async ({
   });
 };
 
-const Home = async ({ params }: HomeProps) => {
-  const { locale } = await params;
-  const dictionary = await getDictionary(locale);
+// Beta banner component with Suspense
+const BetaBanner = async () => {
   const betaFeature = await showBetaFeature();
 
+  if (!betaFeature) return null;
+
+  return (
+    <div className="w-full bg-black py-2 text-center text-white">
+      New user discount: 10% off your first purchase with code WELCOME10
+    </div>
+  );
+};
+
+// Main content component
+const MainContent = ({ dictionary, locale }: { dictionary: Dictionary, locale: string }) => {
   return (
     <>
-      {betaFeature && (
-        <div className="w-full bg-black py-2 text-center text-white">
-          New user discount: 10% off your first purchase with code WELCOME10
-        </div>
-      )}
       <Hero dictionary={dictionary} />
       <FeaturedCollections dictionary={dictionary} />
       <TrendingProducts dictionary={dictionary} />
@@ -64,6 +71,22 @@ const Home = async ({ params }: HomeProps) => {
           </Button>
         </div>
       </section>
+    </>
+  );
+};
+
+const Home = async ({ params }: HomeProps) => {
+  const { locale } = await params;
+  const dictionary = await getDictionary(locale);
+
+  return (
+    <>
+      <Suspense fallback={null}>
+        <BetaBanner />
+      </Suspense>
+      <Suspense fallback={<div>Loading content...</div>}>
+        <MainContent dictionary={dictionary} locale={locale} />
+      </Suspense>
     </>
   );
 };

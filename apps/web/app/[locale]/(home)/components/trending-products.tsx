@@ -120,30 +120,23 @@ const trendingProducts = [
 
 export const TrendingProducts = ({ dictionary }: TrendingProductsProps) => {
   return (
-    <section className="w-full bg-muted/10 py-16">
-      <div className="container mx-auto">
-        <div className="mb-10 flex items-end justify-between">
-          <div>
-            <h2 className="mb-1 font-bold text-3xl tracking-tight">
-              Trending Now
-            </h2>
-            <p className="text-muted-foreground">
-              Discover what's popular in our community
-            </p>
-          </div>
-          <Button variant="link" className="flex items-center gap-1" asChild>
-            <Link href="/trending">
-              View all <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
+    <section className="w-full bg-muted/10 py-12 md:py-20">
+      <div className="container mx-auto px-4">
+        <div className="mb-8 flex flex-col items-center text-center md:mb-12">
+          <h2 className="mb-3 font-bold text-3xl tracking-tight md:text-4xl">
+            Trending Now
+          </h2>
+          <p className="mb-6 max-w-3xl text-base text-muted-foreground leading-relaxed md:text-lg">
+            Discover what's popular in our community
+          </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-6 lg:gap-8">
           {trendingProducts.map((product) => (
             <Link
               key={product.id}
               href={`/product/${product.id}`}
-              className="group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all hover:shadow-md"
+              className="group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm transition-all hover:border-primary/20 hover:shadow-md"
             >
               <div className="relative aspect-square overflow-hidden">
                 <Image
@@ -151,20 +144,21 @@ export const TrendingProducts = ({ dictionary }: TrendingProductsProps) => {
                   alt={product.title}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 16vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 16vw"
+                  priority={product.id === '1'}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
 
                 {product.badge && (
-                  <Badge className="absolute top-2 left-2 bg-black/80 text-white hover:bg-black/90">
+                  <Badge className="absolute top-2 left-2 bg-black/80 text-white text-xs hover:bg-black/90">
                     {product.badge}
                   </Badge>
                 )}
               </div>
 
-              <div className="flex flex-1 flex-col p-3">
-                <div className="mb-1 flex items-center gap-1">
-                  <Avatar className="h-5 w-5">
+              <div className="flex flex-1 flex-col p-3 md:p-4">
+                <div className="mb-1 flex items-center gap-1 md:mb-2">
+                  <Avatar className="h-4 w-4 md:h-5 md:w-5">
                     <Image
                       src={product.seller.avatar}
                       alt={product.seller.name}
@@ -183,13 +177,15 @@ export const TrendingProducts = ({ dictionary }: TrendingProductsProps) => {
                   </div>
                 </div>
 
-                <h3 className="mb-1 line-clamp-1 font-medium">
+                <h3 className="mb-1 line-clamp-1 font-medium text-xs sm:text-sm md:mb-2 md:text-base">
                   {product.title}
                 </h3>
 
                 <div className="mt-auto flex items-center justify-between">
                   <div className="flex items-center gap-1">
-                    <p className="font-bold">${product.price.toFixed(2)}</p>
+                    <p className="font-bold text-xs sm:text-sm md:text-base">
+                      ${product.price.toFixed(2)}
+                    </p>
                     {product.originalPrice && (
                       <p className="text-muted-foreground text-xs line-through">
                         ${product.originalPrice.toFixed(2)}
@@ -202,10 +198,14 @@ export const TrendingProducts = ({ dictionary }: TrendingProductsProps) => {
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center">
-          <Button className="rounded-full px-8" asChild>
+        <div className="mt-8 flex justify-center md:mt-10">
+          <Button
+            className="rounded-full px-6 py-2 text-sm md:px-8 md:text-base"
+            asChild
+          >
             <Link href="/trending">
-              View All Trending <ArrowRight className="ml-2 h-4 w-4" />
+              View All Trending{' '}
+              <ArrowRight className="ml-1 h-3.5 w-3.5 md:ml-2 md:h-4 md:w-4" />
             </Link>
           </Button>
         </div>

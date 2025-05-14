@@ -1,3 +1,9 @@
+import { Suspense } from 'react';
+
 export default function Loading() {
-  return <div>Loading...</div>;
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <div>Loading...</div>
+    </Suspense>
+  );
 }

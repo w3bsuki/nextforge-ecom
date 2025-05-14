@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "NextForge Mobile",
+    "slug": "next-forge-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "owner": "your-expo-username",
+    "id": "d7bc71b5-e4a7-4358-916a-e75b5fbfa8e4",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d7bc71b5-e4a7-4358-916a-e75b5fbfa8e4"
+      }
+    }
+  }
+}
