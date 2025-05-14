@@ -26,6 +26,7 @@
     "@auto-it/first-time-contributor": "^11.3.0",
     "@biomejs/biome": "1.9.4",
     "@repo/typescript-config": "workspace:*",
+    "@swc/register": "^0.1.10",
     "@turbo/gen": "^2.5.3",
     "@types/node": "^22.15.17",
     "bufferutil": "^4.0.9",

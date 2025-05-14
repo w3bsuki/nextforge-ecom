@@ -1,16 +1,18 @@
-// This file sets a custom webpack configuration to use your Next.js app
-// with Sentry.
-// https://nextjs.org/docs/api-reference/next.config.js/introduction
-// https://docs.sentry.io/platforms/javascript/guides/nextjs/
+// This file loads the TypeScript config file and exports it for Next.js
+// This approach ensures both JS and TS configs are in sync
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-  transpilePackages: ['@repo/ui'],
-  env: {
-    SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING: '1',
+// Transpile the TypeScript config
+require('@swc/register')({
+  module: {
+    type: 'commonjs',
   },
-};
+  jsc: {
+    target: 'es2021',
+    parser: {
+      syntax: 'typescript',
+    },
+  },
+});
 
-// Do not use Sentry in the build process for now
-module.exports = nextConfig;
+// Re-export the TypeScript config
+module.exports = require('./next.config.ts').default;

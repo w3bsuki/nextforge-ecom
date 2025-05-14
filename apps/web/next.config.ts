@@ -10,13 +10,23 @@ let nextConfig: NextConfig = {
   staticPageGenerationTimeout: 1000,
 };
 
-nextConfig.images?.remotePatterns?.push({
+// Add third-party image domains
+if (!nextConfig.images) {
+  nextConfig.images = {};
+}
+
+if (!nextConfig.images.remotePatterns) {
+  nextConfig.images.remotePatterns = [];
+}
+
+// Add Basehub domain
+nextConfig.images.remotePatterns.push({
   protocol: 'https',
   hostname: 'assets.basehub.com',
 });
 
-// Add Unsplash for development images
-nextConfig.images?.remotePatterns?.push({
+// Add Unsplash for images (for all environments)
+nextConfig.images.remotePatterns.push({
   protocol: 'https',
   hostname: 'images.unsplash.com',
 });
