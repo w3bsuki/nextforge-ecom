@@ -1,3 +1,4 @@
+import type { OrganizationMembership } from '@clerk/nextjs';
 import type { AuthObject } from '@clerk/nextjs/server';
 import type { NextRequest, NextResponse } from 'next/server';
 
@@ -14,3 +15,4 @@ export type AuthMiddlewareConfig = {
 };
 
 export type { AuthObject };
+export type { OrganizationMembership };
