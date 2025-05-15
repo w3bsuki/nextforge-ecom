@@ -24,10 +24,7 @@ const nextConfig = {
     SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING: '1',
   },
   experimental: {
-    serverComponentsExternalPackages: [
-      '**/node_modules/**',
-      '**/generated/client/**',
-    ],
+    serverExternalPackages: ['node_modules/**', 'generated/client/**'],
   },
 };
 
