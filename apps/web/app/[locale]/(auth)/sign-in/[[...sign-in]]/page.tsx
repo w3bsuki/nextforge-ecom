@@ -16,6 +16,10 @@ export default function SignInPage() {
         </p>
       </div>
       <SignIn
+        routing="path"
+        path="/sign-in"
+        signUpUrl="/sign-up"
+        redirectUrl="/account"
         appearance={{
           elements: {
             rootBox: 'w-full',
