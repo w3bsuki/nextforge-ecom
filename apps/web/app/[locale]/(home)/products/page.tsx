@@ -1,10 +1,9 @@
 import { getDictionary } from '@repo/internationalization';
 import { createMetadata } from '@repo/seo/metadata';
 import type { Metadata } from 'next';
-import { NewProduct } from '../components/admin/new-product';
-import { getProducts, getCategories } from '../actions/products';
 import Image from 'next/image';
-import Link from 'next/link';
+import { getCategories, getProducts } from '../actions/products';
+import { NewProduct } from '../components/admin/new-product';
 
 type ProductsPageProps = {
   params: Promise<{
@@ -19,50 +18,52 @@ export const generateMetadata = async ({
   const dictionary = await getDictionary(locale);
 
   return createMetadata({
-    title: "Products - Threadly",
-    description: "Add and manage products on Threadly"
+    title: 'Products - Threadly',
+    description: 'Add and manage products on Threadly',
   });
 };
 
 const ProductsPage = async ({ params }: ProductsPageProps) => {
   const { locale } = await params;
   const dictionary = await getDictionary(locale);
-  
+
   // Fetch products and categories from the database
   const products = await getProducts();
   const categories = await getCategories();
 
   return (
     <div className="container mx-auto py-12">
-      <h1 className="text-3xl font-bold mb-6">Products</h1>
-      
+      <h1 className="mb-6 font-bold text-3xl">Products</h1>
+
       {/* Add new product form */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-4">Add New Product</h2>
+        <h2 className="mb-4 font-bold text-2xl">Add New Product</h2>
         <NewProduct dictionary={dictionary} categories={categories} />
       </section>
-      
+
       {/* Display products */}
       <section>
-        <h2 className="text-2xl font-bold mb-4">Your Products</h2>
-        
+        <h2 className="mb-4 font-bold text-2xl">Your Products</h2>
+
         {products.length === 0 ? (
-          <div className="text-center p-8 border rounded-lg bg-muted/20">
+          <div className="rounded-lg border bg-muted/20 p-8 text-center">
             <p className="text-muted-foreground">No products added yet.</p>
-            <p className="text-sm">Use the form above to add your first product.</p>
+            <p className="text-sm">
+              Use the form above to add your first product.
+            </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
-              <div 
+              <div
                 key={product.id}
-                className="border rounded-lg overflow-hidden"
+                className="overflow-hidden rounded-lg border"
               >
-                <div className="aspect-square relative bg-muted/20 flex items-center justify-center">
+                <div className="relative flex aspect-square items-center justify-center bg-muted/20">
                   {product.images && product.images.length > 0 ? (
-                    <Image 
-                      src={product.images[0]} 
-                      alt={product.name} 
+                    <Image
+                      src={product.images[0]}
+                      alt={product.name}
                       fill
                       className="object-cover"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -72,37 +73,41 @@ const ProductsPage = async ({ params }: ProductsPageProps) => {
                   )}
                 </div>
                 <div className="p-4">
-                  <div className="flex items-center gap-1 mb-1">
-                    <span className="text-xs text-muted-foreground">
+                  <div className="mb-1 flex items-center gap-1">
+                    <span className="text-muted-foreground text-xs">
                       {product.category?.name || 'Uncategorized'}
                     </span>
                   </div>
                   <h3 className="font-medium">{product.name}</h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2 mb-2">
+                  <p className="mb-2 line-clamp-2 text-muted-foreground text-sm">
                     {product.description || 'No description'}
                   </p>
-                  <div className="flex justify-between items-center">
-                    <p className="font-bold">${Number(product.price).toFixed(2)}</p>
-                    <span className="text-xs px-2 py-1 bg-muted rounded-full">
+                  <div className="flex items-center justify-between">
+                    <p className="font-bold">
+                      ${Number(product.price).toFixed(2)}
+                    </p>
+                    <span className="rounded-full bg-muted px-2 py-1 text-xs">
                       {String(product.condition).replace(/_/g, ' ')}
                     </span>
                   </div>
-                  <div className="flex justify-between items-center mt-3">
+                  <div className="mt-3 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      {product.seller.avatar && (
-                        <div className="w-6 h-6 rounded-full overflow-hidden">
-                          <Image 
-                            src={product.seller.avatar} 
-                            alt={product.seller.name || 'Seller'}
+                      {product.user.avatar && (
+                        <div className="h-6 w-6 overflow-hidden rounded-full">
+                          <Image
+                            src={product.user.avatar}
+                            alt={product.user.name || 'User'}
                             width={24}
                             height={24}
                             className="object-cover"
                           />
                         </div>
                       )}
-                      <span className="text-xs text-muted-foreground">{product.seller.name || 'Unknown Seller'}</span>
+                      <span className="text-muted-foreground text-xs">
+                        {product.user.name || 'Unknown User'}
+                      </span>
                     </div>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-muted-foreground text-xs">
                       {new Date(product.createdAt).toLocaleDateString()}
                     </span>
                   </div>
@@ -116,4 +121,4 @@ const ProductsPage = async ({ params }: ProductsPageProps) => {
   );
 };
 
-export default ProductsPage; 
+export default ProductsPage;
