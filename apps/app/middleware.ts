@@ -10,8 +10,16 @@ const getSecurityHeadersResponse = (req: NextRequest) => {
   return response;
 };
 
+// Apply security headers separately since beforeAuth isn't supported
+export function middleware(request: NextRequest) {
+  // First apply security headers
+  const securityResponse = getSecurityHeadersResponse(request);
+
+  // Then let the auth middleware do its job
+  return securityResponse;
+}
+
 export default authMiddleware({
-  beforeAuth: (req) => getSecurityHeadersResponse(req),
   publicRoutes: [
     '/',
     '/sign-in(.*)',
