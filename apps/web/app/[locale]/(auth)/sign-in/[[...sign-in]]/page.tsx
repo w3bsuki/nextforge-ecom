@@ -2,16 +2,17 @@
 
 import { SignIn } from '@clerk/nextjs';
 
-interface SignInPageProps {
+type PageProps = {
   params: {
     locale: string;
+    'sign-in'?: string[];
   };
   searchParams?: { [key: string]: string | string[] | undefined };
-}
+};
 
-export default function SignInPage({ params: { locale } }: SignInPageProps) {
+export default function SignInPage({ params: { locale } }: PageProps) {
   return (
-    <div className="mx-auto flex w-full flex-col justify-center space-y-6">
+    <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
       <div className="flex flex-col space-y-2 text-center">
         <h1 className="font-semibold text-2xl tracking-tight">Welcome back</h1>
         <p className="text-muted-foreground text-sm">
@@ -20,9 +21,10 @@ export default function SignInPage({ params: { locale } }: SignInPageProps) {
       </div>
       <SignIn
         routing="path"
-        path={`/${locale}/sign-in`}
-        signUpUrl={`/${locale}/sign-up`}
-        afterSignInUrl={`/${locale}/account/profile`}
+        path="sign-in"
+        signUpUrl="sign-up"
+        redirectUrl={`/${locale}`}
+        afterSignInUrl={`/${locale}`}
         appearance={{
           elements: {
             rootBox: 'w-full',

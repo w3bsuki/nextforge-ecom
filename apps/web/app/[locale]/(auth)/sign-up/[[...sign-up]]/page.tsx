@@ -2,16 +2,17 @@
 
 import { SignUp } from '@clerk/nextjs';
 
-interface SignUpPageProps {
+type PageProps = {
   params: {
     locale: string;
+    'sign-up'?: string[];
   };
   searchParams?: { [key: string]: string | string[] | undefined };
-}
+};
 
-export default function SignUpPage({ params: { locale } }: SignUpPageProps) {
+export default function SignUpPage({ params: { locale } }: PageProps) {
   return (
-    <div className="mx-auto flex w-full flex-col justify-center space-y-6">
+    <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
       <div className="flex flex-col space-y-2 text-center">
         <h1 className="font-semibold text-2xl tracking-tight">
           Create an account
@@ -22,9 +23,10 @@ export default function SignUpPage({ params: { locale } }: SignUpPageProps) {
       </div>
       <SignUp
         routing="path"
-        path={`/${locale}/sign-up`}
-        signInUrl={`/${locale}/sign-in`}
-        afterSignUpUrl={`/${locale}/account/profile`}
+        path="sign-up"
+        signInUrl="sign-in"
+        redirectUrl={`/${locale}`}
+        afterSignUpUrl={`/${locale}`}
         appearance={{
           elements: {
             rootBox: 'w-full',
