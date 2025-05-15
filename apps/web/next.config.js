@@ -23,9 +23,13 @@ const nextConfig = {
   env: {
     SENTRY_SUPPRESS_GLOBAL_ERROR_HANDLER_FILE_WARNING: '1',
   },
-  experimental: {
-    serverExternalPackages: ['node_modules/**', 'generated/client/**'],
-  },
+  serverExternalPackages: [
+    '@prisma/client',
+    'prisma',
+    'sharp',
+    '@clerk/nextjs',
+    '@clerk/themes',
+  ],
 };
 
 module.exports = nextConfig;
