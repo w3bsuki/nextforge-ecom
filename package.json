@@ -4,7 +4,9 @@
   "bin": {
     "next-forge": "dist/index.js"
   },
-  "files": ["dist/index.js"],
+  "files": [
+    "dist/index.js"
+  ],
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
@@ -42,6 +44,8 @@
   "packageManager": "pnpm@10.8.0",
   "dependencies": {
     "@clack/prompts": "^0.10.1",
+    "@clerk/nextjs": "^6.19.3",
+    "@formatjs/intl-localematcher": "^0.6.1",
     "commander": "^13.1.0",
     "cross-env": "^7.0.3",
     "react-error-boundary": "^6.0.0"
