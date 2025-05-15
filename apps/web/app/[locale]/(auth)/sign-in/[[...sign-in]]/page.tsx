@@ -5,11 +5,12 @@ interface PageProps {
     locale: string;
     'sign-in'?: string[];
   }>;
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function SignInPage({ params }: PageProps) {
+export default async function SignInPage({ params, searchParams }: PageProps) {
   const { locale } = await params;
+  await searchParams; // Wait for searchParams to resolve
 
   return (
     <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
