@@ -7,11 +7,11 @@ export const SignIn = ({ redirectUrl }: { redirectUrl?: string }) => (
         header: 'hidden',
       },
     }}
-    path="/sign-in"
+    path="/[locale]/sign-in"
     redirectUrl={
       redirectUrl ||
       process.env.NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL ||
-      '/account'
+      '/[locale]/account'
     }
   />
 );

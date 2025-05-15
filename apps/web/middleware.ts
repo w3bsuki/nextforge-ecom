@@ -66,6 +66,9 @@ export default authMiddleware({
     '/contact',
     '/products(.*)',
     '/shop(.*)',
+    '/sign-up(.*)',
+    '/sign-in(.*)',
+    '/account(.*)',
   ],
   ignoredRoutes: ['/_next(.*)', '/favicon.ico', '/sitemap.xml', '/robots.txt'],
 });

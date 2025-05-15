@@ -10,8 +10,8 @@ export const SignUp = ({ redirectUrl }: { redirectUrl?: string }) => (
     redirectUrl={
       redirectUrl ||
       process.env.NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL ||
-      '/account'
+      '/[locale]/account'
     }
-    path="/sign-up"
+    path="/[locale]/sign-up"
   />
 );
