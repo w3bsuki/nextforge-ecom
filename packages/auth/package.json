@@ -2,7 +2,11 @@
   "name": "@repo/auth",
   "version": "0.0.0",
   "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
   "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
     "clean": "git clean -xdf .cache .turbo dist node_modules",
     "typecheck": "tsc --noEmit --emitDeclarationOnly false"
   },
@@ -22,6 +26,7 @@
     "@types/node": "22.15.17",
     "@types/react": "19.1.4",
     "@types/react-dom": "^19.1.4",
+    "tsup": "^8.0.2",
     "typescript": "^5.8.3"
   }
 }
