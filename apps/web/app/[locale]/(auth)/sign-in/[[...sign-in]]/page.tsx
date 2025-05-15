@@ -1,12 +1,12 @@
+'use client';
+
 import { SignIn } from '@clerk/nextjs';
-import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Sign In',
-  description: 'Sign in to your account',
-};
-
-export default function SignInPage() {
+export default function SignInPage({
+  params: { locale },
+}: {
+  params: { locale: string };
+}) {
   return (
     <div className="mx-auto flex w-full flex-col justify-center space-y-6">
       <div className="flex flex-col space-y-2 text-center">
@@ -17,9 +17,9 @@ export default function SignInPage() {
       </div>
       <SignIn
         routing="path"
-        path="/sign-in"
-        signUpUrl="/sign-up"
-        redirectUrl="/account"
+        path={`/${locale}/sign-in`}
+        signUpUrl={`/${locale}/sign-up`}
+        afterSignInUrl={`/${locale}/account/profile`}
         appearance={{
           elements: {
             rootBox: 'w-full',

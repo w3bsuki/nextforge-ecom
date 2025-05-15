@@ -1,12 +1,12 @@
+'use client';
+
 import { SignUp } from '@clerk/nextjs';
-import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Sign Up',
-  description: 'Create a new account',
-};
-
-export default function SignUpPage() {
+export default function SignUpPage({
+  params: { locale },
+}: {
+  params: { locale: string };
+}) {
   return (
     <div className="mx-auto flex w-full flex-col justify-center space-y-6">
       <div className="flex flex-col space-y-2 text-center">
@@ -19,9 +19,9 @@ export default function SignUpPage() {
       </div>
       <SignUp
         routing="path"
-        path="/sign-up"
-        signInUrl="/sign-in"
-        redirectUrl="/account"
+        path={`/${locale}/sign-up`}
+        signInUrl={`/${locale}/sign-in`}
+        afterSignUpUrl={`/${locale}/account/profile`}
         appearance={{
           elements: {
             rootBox: 'w-full',
@@ -42,14 +42,14 @@ export default function SignUpPage() {
       <p className="px-8 text-center text-muted-foreground text-sm">
         By clicking continue, you agree to our{' '}
         <a
-          href="/terms"
+          href={`/${locale}/terms`}
           className="underline underline-offset-4 hover:text-primary"
         >
           Terms of Service
         </a>{' '}
         and{' '}
         <a
-          href="/privacy"
+          href={`/${locale}/privacy`}
           className="underline underline-offset-4 hover:text-primary"
         >
           Privacy Policy

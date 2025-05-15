@@ -1,5 +1,5 @@
 import './styles.css';
-import { ClerkProvider } from '@clerk/nextjs';
+import { AuthProvider } from '@repo/auth';
 import { Toolbar as CMSToolbar } from '@repo/cms';
 import { DesignSystemProvider } from '@repo/design-system';
 import { fonts } from '@repo/design-system/lib/fonts';
@@ -28,7 +28,7 @@ const RootLayout = async ({ children, params }: RootLayoutProperties) => {
       suppressHydrationWarning
     >
       <body className="overflow-x-hidden">
-        <ClerkProvider>
+        <AuthProvider>
           <DesignSystemProvider>
             <Header dictionary={dictionary} />
             {children}
@@ -36,7 +36,7 @@ const RootLayout = async ({ children, params }: RootLayoutProperties) => {
           </DesignSystemProvider>
           <Toolbar />
           <CMSToolbar />
-        </ClerkProvider>
+        </AuthProvider>
       </body>
     </html>
   );
