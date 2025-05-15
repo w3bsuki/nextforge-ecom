@@ -36,7 +36,7 @@ export const config: NextConfig = {
   },
 
   experimental: {
-    outputFileTracingIgnores: ['**/generated/client/**/*'],
+    // Remove the unsupported option for Next.js 15.3.2
   },
 
   webpack(config, { isServer }) {
