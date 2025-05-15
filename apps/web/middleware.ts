@@ -1,6 +1,5 @@
 import { env } from '@/env';
 import { match } from '@formatjs/intl-localematcher';
-import { authMiddleware } from '@repo/auth';
 import {
   noseconeMiddleware,
   noseconeOptions,
@@ -43,57 +42,32 @@ const getSecurityHeadersResponse = () => {
   return response;
 };
 
-export default authMiddleware({
-  beforeAuth: (req) => {
-    const locale = getLocale(req);
-    const pathname = req.nextUrl.pathname;
+export function middleware(req: NextRequest) {
+  const locale = getLocale(req);
+  const pathname = req.nextUrl.pathname;
 
-    // Skip locale redirect for public assets and API routes
-    if (
-      pathname.startsWith('/_next') ||
-      pathname.startsWith('/api') ||
-      pathname.startsWith('/static') ||
-      pathname.includes('.')
-    ) {
-      return NextResponse.next();
-    }
+  // Skip locale redirect for public assets and API routes
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/static') ||
+    pathname.includes('.')
+  ) {
+    return NextResponse.next();
+  }
 
-    // Check if there is any supported locale in the pathname
-    const pathnameIsMissingLocale = locales.every(
-      (locale) =>
-        !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
-    );
+  // Check if there is any supported locale in the pathname
+  const pathnameIsMissingLocale = locales.every(
+    (locale) =>
+      !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
+  );
 
-    // Redirect if there is no locale
-    if (pathnameIsMissingLocale) {
-      const newUrl = new URL(`/${locale}${pathname}`, req.url);
-      newUrl.search = req.nextUrl.search;
-      return NextResponse.redirect(newUrl);
-    }
-  },
-  publicRoutes: [
-    '/',
-    '/sign-in(.*)',
-    '/sign-up(.*)',
-    '/api/webhooks(.*)',
-    '/legal(.*)',
-    '/blog(.*)',
-    '/contact',
-    '/products(.*)',
-    '/shop(.*)',
-    '/(.*)/sign-in(.*)',
-    '/(.*)/sign-up(.*)',
-    '/(.*)/legal(.*)',
-    '/(.*)/blog(.*)',
-    '/(.*)/contact',
-    '/(.*)/products(.*)',
-    '/(.*)/shop(.*)',
-  ],
-  ignoredRoutes: [
-    '/api/webhooks(.*)',
-    '/_next(.*)',
-    '/favicon.ico',
-    '/sitemap.xml',
-    '/robots.txt',
-  ],
-});
+  // Redirect if there is no locale
+  if (pathnameIsMissingLocale) {
+    const newUrl = new URL(`/${locale}${pathname}`, req.url);
+    newUrl.search = req.nextUrl.search;
+    return NextResponse.redirect(newUrl);
+  }
+
+  return NextResponse.next();
+}

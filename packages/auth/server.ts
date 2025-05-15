@@ -1,3 +1,17 @@
 import 'server-only';
 
-export * from '@clerk/nextjs/server';
+export { 
+  auth, 
+  currentUser, 
+  clerkClient 
+} from '@clerk/nextjs/server';
+
+export type { 
+  AuthObject 
+} from '@clerk/nextjs/server';
+
+// Re-export auth config
+export { authConfig } from './middleware';
+
+// Use middleware directly
+export { authMiddleware } from './middleware';

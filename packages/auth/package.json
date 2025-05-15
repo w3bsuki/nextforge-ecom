@@ -2,31 +2,55 @@
   "name": "@repo/auth",
   "version": "0.0.0",
   "private": true,
-  "main": "./index.ts",
-  "types": "./index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.mjs",
+      "require": "./dist/server.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.mjs",
+      "require": "./dist/client.js"
+    },
+    "./middleware": {
+      "types": "./dist/middleware.d.ts",
+      "import": "./dist/middleware.mjs",
+      "require": "./dist/middleware.js"
+    }
+  },
+  "files": ["dist/**"],
   "scripts": {
     "build": "tsup",
-    "dev": "tsup --watch",
-    "clean": "git clean -xdf .cache .turbo dist node_modules",
-    "typecheck": "tsc --noEmit --emitDeclarationOnly false"
+    "clean": "rm -rf .turbo node_modules dist",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@clerk/nextjs": "^6.19.2",
-    "@clerk/themes": "^2.2.43",
-    "@t3-oss/env-nextjs": "^0.13.4",
+    "@clerk/nextjs": "^6.19.3",
+    "@clerk/themes": "^1.7.9",
+    "@clerk/types": "^3.60.0",
     "next": "^15.3.2",
     "next-themes": "^0.4.6",
-    "react": "^19.1.0",
-    "server-only": "^0.0.1",
-    "zod": "^3.24.4"
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@clerk/types": "^4.58.0",
     "@repo/typescript-config": "workspace:*",
-    "@types/node": "22.15.17",
-    "@types/react": "19.1.4",
-    "@types/react-dom": "^19.1.4",
+    "@types/node": "^20.11.19",
+    "@types/react": "^18.2.57",
+    "@types/react-dom": "^18.2.19",
+    "eslint": "^8.56.0",
     "tsup": "^8.0.2",
-    "typescript": "^5.8.3"
+    "typescript": "^5.3.3"
   }
 }

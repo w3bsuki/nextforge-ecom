@@ -1,14 +1,11 @@
+import './globals.css';
 import './styles.css';
-import { AuthProvider } from '@repo/auth';
-import { Toolbar as CMSToolbar } from '@repo/cms';
-import { DesignSystemProvider } from '@repo/design-system';
-import { fonts } from '@repo/design-system/lib/fonts';
 import { cn } from '@repo/design-system/lib/utils';
-import { Toolbar } from '@repo/feature-flags';
 import { getDictionary } from '@repo/internationalization';
 import type { ReactNode } from 'react';
-import { Footer } from './components/footer';
-import { Header } from './components/header';
+import { Providers } from './providers';
+import { Navbar } from '@/components/navbar';
+import { GeistSans } from 'geist/font/sans';
 
 type RootLayoutProperties = {
   readonly children: ReactNode;
@@ -23,20 +20,18 @@ const RootLayout = async ({ children, params }: RootLayoutProperties) => {
 
   return (
     <html
-      lang="en"
-      className={cn(fonts, 'scroll-smooth')}
+      lang={locale}
       suppressHydrationWarning
     >
-      <body className="overflow-x-hidden">
-        <AuthProvider>
-          <DesignSystemProvider>
-            <Header dictionary={dictionary} />
-            {children}
-            <Footer />
-          </DesignSystemProvider>
-          <Toolbar />
-          <CMSToolbar />
-        </AuthProvider>
+      <body className={cn('min-h-screen bg-background font-sans antialiased', GeistSans.className)}>
+        <Providers>
+          <div className="relative flex min-h-screen flex-col">
+            <Navbar />
+            <main className="flex-1 container mx-auto px-4 py-8">
+              {children}
+            </main>
+          </div>
+        </Providers>
       </body>
     </html>
   );

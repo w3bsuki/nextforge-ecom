@@ -6,15 +6,17 @@ export const metadata: Metadata = {
   description: 'Create a new account',
 };
 
-type PageProps = {
-  params: {
+interface PageProps {
+  params: Promise<{
     locale: string;
-    'sign-up': string[] | undefined;
-  };
+    'sign-up'?: string[];
+  }>;
   searchParams: { [key: string]: string | string[] | undefined };
-};
+}
 
-export default async function SignUpPage({ params: { locale } }: PageProps) {
+export default async function SignUpPage({ params }: PageProps) {
+  const { locale } = await params;
+
   return (
     <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
       <div className="flex flex-col space-y-2 text-center">
@@ -26,11 +28,8 @@ export default async function SignUpPage({ params: { locale } }: PageProps) {
         </p>
       </div>
       <SignUp
-        routing="path"
-        path="sign-up"
-        signInUrl="sign-in"
-        redirectUrl={`/${locale}`}
         afterSignUpUrl={`/${locale}`}
+        redirectUrl={`/${locale}`}
         appearance={{
           elements: {
             rootBox: 'w-full',

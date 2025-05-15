@@ -1,58 +1,43 @@
-import { clerkMiddleware } from '@clerk/nextjs/server';
-import type { NextRequest, NextResponse } from 'next/server';
-
-// Define our middleware configuration
-export type AuthMiddlewareConfig = {
-  beforeAuth?: (
-    request: NextRequest
-  ) =>
-    | Promise<Response | NextResponse | undefined>
-    | Response
-    | NextResponse
-    | undefined;
-  publicRoutes?: string[];
-  ignoredRoutes?: string[];
+export const authConfig = {
+  publicRoutes: [
+    '/',
+    '/products(.*)',
+    '/categories(.*)',
+    '/blog(.*)',
+    '/about(.*)',
+    '/api/webhooks(.*)',
+    '/sign-in(.*)',
+    '/sign-up(.*)',
+    '/(.*)/sign-in(.*)',
+    '/(.*)/sign-up(.*)',
+  ],
+  ignoredRoutes: [
+    '/api/webhooks(.*)',
+    '/_next(.*)',
+    '/favicon.ico',
+    '/sitemap.xml',
+  ],
 };
 
-// Create a wrapper around clerkMiddleware to maintain our API
+// Define local AuthMiddlewareConfig type
+export interface AuthMiddlewareConfig {
+  publicRoutes?: string[] | RegExp[];
+  ignoredRoutes?: string[] | RegExp[];
+}
+
 export const authMiddleware = (config?: AuthMiddlewareConfig) => {
-  return clerkMiddleware(async (auth, req) => {
-    // Apply beforeAuth logic if provided
-    if (config?.beforeAuth) {
-      const result = config.beforeAuth(req);
-      if (result) return result;
-    }
-
-    // Check if the route is public
-    if (config?.publicRoutes) {
-      const isPublic = config.publicRoutes.some((pattern) => {
-        // Simple pattern matching logic
-        const regex = new RegExp(`^${pattern.replace('*', '.*')}$`);
-        return regex.test(req.nextUrl.pathname);
-      });
-
-      if (isPublic) {
-        return;
-      }
-    }
-
-    // Check if the route is ignored
-    if (config?.ignoredRoutes) {
-      const isIgnored = config.ignoredRoutes.some((pattern) => {
-        // Simple pattern matching logic
-        const regex = new RegExp(`^${pattern.replace('*', '.*')}$`);
-        return regex.test(req.nextUrl.pathname);
-      });
-
-      if (isIgnored) {
-        return;
-      }
-    }
-
-    // Default to protecting the route
-    const { userId, redirectToSignIn } = await auth();
-    if (!userId) {
-      return redirectToSignIn();
-    }
-  });
+  return {
+    matcher: [
+      /*
+       * Match all request paths except for the ones starting with:
+       * - _next/static (static files)
+       * - _next/image (image optimization files)
+       * - favicon.ico (favicon file)
+       * - public folder
+       */
+      '/((?!_next/static|_next/image|favicon.ico).*)',
+    ],
+    ...authConfig,
+    ...config,
+  };
 };

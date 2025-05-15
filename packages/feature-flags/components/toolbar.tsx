@@ -1,4 +1,18 @@
-import { VercelToolbar } from '@vercel/toolbar/next';
-import { keys } from '../keys';
+'use client';
 
-export const Toolbar = () => (keys().FLAGS_SECRET ? <VercelToolbar /> : null);
+import dynamic from 'next/dynamic';
+import { isDevelopment, flagsSecret } from '../config';
+
+// Dynamically import the Vercel toolbar with no SSR
+const VercelToolbar = dynamic(
+  () => import('@vercel/toolbar/next').then((mod) => mod.VercelToolbar),
+  { ssr: false }
+);
+
+export function Toolbar() {
+  if (!isDevelopment || !flagsSecret) {
+    return null;
+  }
+
+  return <VercelToolbar />;
+}

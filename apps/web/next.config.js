@@ -1,22 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['@repo/ui'],
+  transpilePackages: ['@repo/ui', '@repo/design-system'],
   images: {
     domains: ['images.unsplash.com', 'assets.basehub.com'],
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'img.clerk.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'assets.basehub.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
+        hostname: '**',
       },
     ],
   },
@@ -30,6 +22,29 @@ const nextConfig = {
     '@clerk/nextjs',
     '@clerk/themes',
   ],
+  webpack: (config, { isServer }) => {
+    // Exclude system directories from being scanned
+    config.watchOptions = {
+      ...config.watchOptions,
+      ignored: [
+        '**/node_modules/**',
+        '**/Application Data/**',
+        '**/AppData/**',
+        '**/Temp/**',
+        '**/tmp/**',
+      ],
+    };
+
+    // Additional webpack configuration to exclude problematic directories
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+      };
+    }
+
+    return config;
+  },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

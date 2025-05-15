@@ -3,10 +3,10 @@ import { z } from 'zod';
 
 export const keys = () =>
   createEnv({
-    server: {
-      FLAGS_SECRET: z.string().min(1).optional(),
+    client: {
+      NEXT_PUBLIC_FLAGS_SECRET: z.string().optional().default(''),
     },
-    runtimeEnv: {
-      FLAGS_SECRET: process.env.FLAGS_SECRET,
+    experimental__runtimeEnv: {
+      NEXT_PUBLIC_FLAGS_SECRET: process.env.NEXT_PUBLIC_FLAGS_SECRET,
     },
   });

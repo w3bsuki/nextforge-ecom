@@ -1,6 +1,9 @@
-import { createFlag } from './lib/create-flag';
-
-export const showBetaFeature = createFlag('showBetaFeature');
+export * from './lib/beta-flags';
+export * from './lib/create-flag';
+export * from './components/toolbar';
 
 // Export components
-export { Toolbar } from './components/toolbar';
+export { keys } from './keys';
+
+// Export specific flags
+export { showBetaFeature } from './lib/beta-flags';

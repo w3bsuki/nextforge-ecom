@@ -50,6 +50,7 @@ The template is built on a modern technology stack:
 ## Roadmap Context
 
 This project will evolve through several phases:
+
 1. Core foundation and user account system
 2. Seller profiles and product listing capabilities
 3. Product browsing, filtering, and search specific to clothing
@@ -59,4 +60,100 @@ This project will evolve through several phases:
 7. Mobile optimization for on-the-go selling
 8. Additional features (reviews, favorites, style collections)
 
-Each phase will build on the previous while maintaining the separation of concerns necessary for the monorepo structure. 
+Each phase will build on the previous while maintaining the separation of concerns necessary for the monorepo structure.
+
+# Project Context
+
+## Current State
+
+- Monorepo structure established
+- Basic authentication with Clerk implemented
+- Feature flags system implemented
+- Initial documentation structure created
+
+## Key Decisions & Rationale
+
+### Architecture Decisions
+
+1. **Monorepo Structure**
+   - Why: Better code sharing, consistent versioning
+   - Implementation: Using pnpm workspaces
+   - Status: Implemented and working
+
+2. **Authentication (Clerk)**
+   - Why: Robust auth with minimal setup
+   - Implementation: Separate auth package
+   - Status: Basic implementation complete
+   - Recent Fix: Resolved server-only component issues
+
+3. **Feature Flags**
+   - Why: Control feature rollout
+   - Implementation: Simplified same-app implementation
+   - Status: Working in both local and Vercel
+   - Recent Fix: Resolved URL parsing issues
+
+### Technology Choices
+
+1. **Frontend**
+   - Next.js 14 with App Router
+   - TypeScript for type safety
+   - shadcn/ui for components
+   - TailwindCSS for styling
+
+2. **Backend**
+   - Next.js API routes
+   - Prisma for database
+   - Vercel for deployment
+
+3. **Development Tools**
+   - pnpm for package management
+   - Turborepo for monorepo
+   - ESLint/Prettier for code quality
+
+## Current Challenges
+
+1. Ensuring consistent development experience
+2. Managing authentication across platforms
+3. Optimizing build performance
+
+## Integration Points
+
+1. Clerk Authentication
+2. Feature Flags System
+3. Database Connections
+4. API Routes
+
+## Environment Setup
+
+- Development: Local environment
+- Staging: Vercel Preview
+- Production: Vercel
+
+## Security Considerations
+
+1. Authentication flow
+2. API route protection
+3. Environment variables
+4. CORS policies
+
+## Performance Baseline
+
+- Initial setup phase
+- Metrics to be established
+
+## Documentation Status
+
+- README.md: Complete
+- web.md: Complete
+- app.md: Complete
+- project-plan.md: Complete
+- context.md: Initial version
+- progress.md: To be created
+- memory.md: To be created
+
+## Next Focus Areas
+
+1. Complete foundation phase
+2. Begin web platform development
+3. Establish monitoring
+4. Implement core features
