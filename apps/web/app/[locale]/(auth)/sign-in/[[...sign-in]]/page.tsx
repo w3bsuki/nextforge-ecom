@@ -2,11 +2,14 @@
 
 import { SignIn } from '@clerk/nextjs';
 
-export default function SignInPage({
-  params: { locale },
-}: {
-  params: { locale: string };
-}) {
+interface SignInPageProps {
+  params: {
+    locale: string;
+  };
+  searchParams?: { [key: string]: string | string[] | undefined };
+}
+
+export default function SignInPage({ params: { locale } }: SignInPageProps) {
   return (
     <div className="mx-auto flex w-full flex-col justify-center space-y-6">
       <div className="flex flex-col space-y-2 text-center">

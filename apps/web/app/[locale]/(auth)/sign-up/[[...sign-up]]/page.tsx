@@ -2,11 +2,14 @@
 
 import { SignUp } from '@clerk/nextjs';
 
-export default function SignUpPage({
-  params: { locale },
-}: {
-  params: { locale: string };
-}) {
+interface SignUpPageProps {
+  params: {
+    locale: string;
+  };
+  searchParams?: { [key: string]: string | string[] | undefined };
+}
+
+export default function SignUpPage({ params: { locale } }: SignUpPageProps) {
   return (
     <div className="mx-auto flex w-full flex-col justify-center space-y-6">
       <div className="flex flex-col space-y-2 text-center">
