@@ -46,8 +46,10 @@
     "@clack/prompts": "^0.10.1",
     "@clerk/nextjs": "^6.19.3",
     "@formatjs/intl-localematcher": "^0.6.1",
+    "@types/negotiator": "^0.6.3",
     "commander": "^13.1.0",
     "cross-env": "^7.0.3",
+    "negotiator": "^1.0.0",
     "react-error-boundary": "^6.0.0"
   },
   "type": "module"

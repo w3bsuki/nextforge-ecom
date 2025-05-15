@@ -17,12 +17,18 @@ importers:
       '@formatjs/intl-localematcher':
         specifier: ^0.6.1
         version: 0.6.1
+      '@types/negotiator':
+        specifier: ^0.6.3
+        version: 0.6.3
       commander:
         specifier: ^13.1.0
         version: 13.1.0
       cross-env:
         specifier: ^7.0.3
         version: 7.0.3
+      negotiator:
+        specifier: ^1.0.0
+        version: 1.0.0
       react-error-boundary:
         specifier: ^6.0.0
         version: 6.0.0(react@19.1.0)
