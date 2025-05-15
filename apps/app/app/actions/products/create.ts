@@ -99,7 +99,7 @@ export async function createProduct(
         size,
         brand,
         category: { connect: { id: categoryId } },
-        seller: { connect: { id: userId } },
+        user: { connect: { id: userId } },
       };
 
       // Create product in database

@@ -151,7 +151,7 @@ export async function createProduct(
           size,
           brand,
           category: { connect: { id: categoryId } },
-          seller: { connect: { id: userId } },
+          user: { connect: { id: userId } },
         },
       });
 
@@ -189,7 +189,7 @@ export async function getProducts() {
     const products = await database.product.findMany({
       include: {
         category: true,
-        seller: true,
+        user: true,
       },
       orderBy: {
         createdAt: 'desc',

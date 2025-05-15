@@ -123,7 +123,7 @@ async function main() {
       material: 'Cotton',
       isAvailable: true,
       isFeatured: true,
-      seller: { connect: { id: businessUser.id } },
+      user: { connect: { id: businessUser.id } },
       category: { connect: { id: womenCategory.id } },
       tags: {
         create: [
@@ -152,7 +152,7 @@ async function main() {
       gender: 'Men',
       material: 'Denim',
       isAvailable: true,
-      seller: { connect: { id: personalUser.id } },
+      user: { connect: { id: personalUser.id } },
       category: { connect: { id: menCategory.id } },
       tags: {
         create: [
@@ -181,7 +181,7 @@ async function main() {
       gender: 'Unisex',
       material: 'Synthetic',
       isAvailable: true,
-      seller: { connect: { id: personalUser.id } },
+      user: { connect: { id: personalUser.id } },
       category: { connect: { id: shoesCategory.id } },
       tags: {
         create: [
@@ -212,7 +212,7 @@ async function main() {
       gender: 'Kids',
       material: 'Organic Cotton',
       isAvailable: true,
-      seller: { connect: { id: businessUser.id } },
+      user: { connect: { id: businessUser.id } },
       category: { connect: { id: kidsCategory.id } },
       tags: {
         create: [
@@ -239,7 +239,7 @@ async function main() {
       gender: 'Women',
       material: 'Leather',
       isAvailable: true,
-      seller: { connect: { id: personalUser.id } },
+      user: { connect: { id: personalUser.id } },
       category: { connect: { id: accessoriesCategory.id } },
       tags: {
         create: [
