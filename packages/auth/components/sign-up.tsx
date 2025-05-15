@@ -12,6 +12,6 @@ export const SignUp = ({ redirectUrl }: { redirectUrl?: string }) => (
       process.env.NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL ||
       '/account'
     }
-    routing="path"
+    path="/sign-up"
   />
 );

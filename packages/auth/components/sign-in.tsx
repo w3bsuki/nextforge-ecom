@@ -13,6 +13,5 @@ export const SignIn = ({ redirectUrl }: { redirectUrl?: string }) => (
       process.env.NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL ||
       '/account'
     }
-    routing="path"
   />
 );
