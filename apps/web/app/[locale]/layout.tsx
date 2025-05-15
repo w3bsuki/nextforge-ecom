@@ -3,7 +3,7 @@ import './styles.css';
 import { Navbar } from '@/components/navbar';
 import { cn } from '@repo/design-system/lib/utils';
 import { getDictionary } from '@repo/internationalization';
-import { GeistSans } from 'geist/font';
+import { GeistSans } from 'geist/font/sans';
 import type { ReactNode } from 'react';
 import { Providers } from './providers';
 

@@ -1,9 +1,16 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   reactStrictMode: true,
   transpilePackages: ['@repo/design-system', '@repo/auth', '@repo/database'],
   images: {
     domains: ['images.unsplash.com', 'assets.basehub.com'],
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+    ],
   },
   webpack: (config) => {
     config.externals = [
@@ -16,5 +23,3 @@ const nextConfig = {
     return config;
   },
 };
-
-export default nextConfig;
