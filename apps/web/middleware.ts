@@ -1,19 +1,34 @@
 import { env } from '@/env';
-import { authMiddleware } from '@repo/auth/middleware';
-import { internationalizationMiddleware } from '@repo/internationalization/middleware';
-import { parseError } from '@repo/observability/error';
-import { secure } from '@repo/security';
+import { clerkMiddleware } from '@clerk/nextjs/server';
+import { match } from '@formatjs/intl-localematcher';
 import {
   noseconeMiddleware,
   noseconeOptions,
   noseconeOptionsWithToolbar,
 } from '@repo/security/middleware';
-import { type NextRequest, NextResponse } from 'next/server';
+import Negotiator from 'negotiator';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
+
+const locales = ['en', 'es'];
+const defaultLocale = 'en';
+
+function getLocale(request: NextRequest): string {
+  const negotiatorHeaders: Record<string, string> = {};
+  request.headers.forEach((value, key) => {
+    negotiatorHeaders[key] = value;
+  });
+
+  const languages = new Negotiator({ headers: negotiatorHeaders }).languages();
+  const locale = match(languages, locales, defaultLocale);
+
+  return locale;
+}
 
 export const config = {
   // matcher tells Next.js which routes to run the middleware on. This runs the
   // middleware on all routes except for static assets and Posthog ingest
-  matcher: ['/((?!_next/static|_next/image|ingest|favicon.ico).*)'],
+  matcher: ['/((?!.+\\.[\\w]+$|_next).*)', '/', '/(api|trpc)(.*)'],
 };
 
 // Create security headers response
@@ -28,47 +43,29 @@ const getSecurityHeadersResponse = () => {
   return response;
 };
 
-export default authMiddleware({
-  beforeAuth: async (request: NextRequest) => {
-    const i18nResponse = internationalizationMiddleware(request);
-    if (i18nResponse) {
-      return i18nResponse;
-    }
+export default clerkMiddleware((auth, req) => {
+  const locale = getLocale(req);
+  const pathname = req.nextUrl.pathname;
 
-    if (!env.ARCJET_KEY) {
-      // Return a simple response with security headers
-      return getSecurityHeadersResponse();
-    }
+  // Skip locale redirect for public assets and API routes
+  if (
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/api') ||
+    pathname.startsWith('/static') ||
+    pathname.includes('.')
+  ) {
+    return NextResponse.next();
+  }
 
-    try {
-      await secure(
-        [
-          // See https://docs.arcjet.com/bot-protection/identifying-bots
-          'search_engine', // Allow search engines
-          'good_bot', // Allow preview links to show OG images
-          'analytics', // Allow uptime monitoring services
-        ],
-        request
-      );
+  // Check if there is any supported locale in the pathname
+  const pathnameIsMissingLocale = locales.every(
+    (locale) => !pathname.startsWith(`/${locale}/`) && pathname !== `/${locale}`
+  );
 
-      // Return a simple response with security headers
-      return getSecurityHeadersResponse();
-    } catch (error) {
-      const message = parseError(error);
-
-      return NextResponse.json({ error: message }, { status: 403 });
-    }
-  },
-  publicRoutes: [
-    '/',
-    '/blog(.*)',
-    '/legal(.*)',
-    '/contact',
-    '/products(.*)',
-    '/shop(.*)',
-    '/sign-up(.*)',
-    '/sign-in(.*)',
-    '/account(.*)',
-  ],
-  ignoredRoutes: ['/_next(.*)', '/favicon.ico', '/sitemap.xml', '/robots.txt'],
+  // Redirect if there is no locale
+  if (pathnameIsMissingLocale) {
+    const newUrl = new URL(`/${locale}${pathname}`, req.url);
+    newUrl.search = req.nextUrl.search;
+    return NextResponse.redirect(newUrl);
+  }
 });
