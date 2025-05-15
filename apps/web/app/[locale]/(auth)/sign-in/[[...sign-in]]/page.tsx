@@ -1,16 +1,22 @@
 'use client';
 
 import { SignIn } from '@clerk/nextjs';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Sign In',
+  description: 'Sign in to your account',
+};
 
 type PageProps = {
   params: {
     locale: string;
-    'sign-in'?: string[];
+    'sign-in': string[] | undefined;
   };
-  searchParams?: { [key: string]: string | string[] | undefined };
+  searchParams: { [key: string]: string | string[] | undefined };
 };
 
-export default function SignInPage({ params: { locale } }: PageProps) {
+export default async function SignInPage({ params: { locale } }: PageProps) {
   return (
     <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
       <div className="flex flex-col space-y-2 text-center">
