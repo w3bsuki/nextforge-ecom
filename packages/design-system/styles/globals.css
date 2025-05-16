@@ -88,7 +88,7 @@
   }
 
   * {
-    @apply border-border outline-ring/50;
+    @apply border-solid border-[oklch(var(--border))] outline-[oklch(var(--ring))/0.5];
   }
 
   body {
@@ -99,7 +99,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    @apply border-border;
+    @apply border-solid border-[oklch(var(--border))];
   }
 
   * {
