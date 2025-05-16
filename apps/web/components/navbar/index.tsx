@@ -1,29 +1,11 @@
 'use client';
 
 import { Button } from '@repo/design-system/components/ui/button';
-import { Input } from '@repo/design-system/components/ui/input';
 import { cn } from '@repo/design-system/lib/utils';
 import { Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
-
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from '@repo/design-system/components/ui/navigation-menu';
-
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@repo/design-system/components/ui/dialog';
 
 const mainNav = [
   {
@@ -47,6 +29,7 @@ const mainNav = [
 export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -59,85 +42,75 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60',
+        'sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60',
         isScrolled && 'shadow-sm'
       )}
     >
-      <div className="container flex h-16 items-center">
+      <div className="container mx-auto flex h-16 items-center px-4">
         <div className="mr-4 flex items-center md:hidden">
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="ghost" size="icon" className="mr-2">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="top-0 left-0 w-[300px] sm:w-[400px]">
-              <DialogHeader>
-                <DialogTitle>Navigation</DialogTitle>
-                <DialogDescription>
-                  Explore our platform features and resources.
-                </DialogDescription>
-              </DialogHeader>
-              <nav className="mt-4 flex flex-col space-y-4">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="inline-flex items-center justify-center"
+          >
+            <Menu className="h-5 w-5" />
+            <span className="sr-only">Toggle menu</span>
+          </Button>
+          {isMenuOpen && (
+            <div className="absolute top-16 left-0 w-full bg-white p-4 shadow-lg">
+              <nav className="flex flex-col space-y-4">
                 {mainNav.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'font-medium text-sm transition-colors hover:text-primary',
-                      pathname === item.href
-                        ? 'font-medium text-foreground'
-                        : 'text-foreground/60'
+                      'font-medium text-sm transition-colors hover:text-gray-900',
+                      pathname === item.href ? 'text-gray-900' : 'text-gray-500'
                     )}
+                    onClick={() => setIsMenuOpen(false)}
                   >
                     {item.title}
                   </Link>
                 ))}
               </nav>
-            </DialogContent>
-          </Dialog>
+            </div>
+          )}
         </div>
 
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <span className="hidden font-bold sm:inline-block">NEXT FORGE</span>
           </Link>
-          <NavigationMenu>
-            <NavigationMenuList>
-              {mainNav.map((item) => (
-                <NavigationMenuItem key={item.href}>
-                  <NavigationMenuLink
-                    href={item.href}
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      'font-medium text-sm transition-colors hover:text-primary',
-                      pathname === item.href
-                        ? 'font-medium text-foreground'
-                        : 'text-foreground/60'
-                    )}
-                  >
-                    {item.title}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
+          <nav className="flex items-center space-x-6">
+            {mainNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  'font-medium text-sm transition-colors hover:text-gray-900',
+                  pathname === item.href ? 'text-gray-900' : 'text-gray-500'
+                )}
+              >
+                {item.title}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-4">
           <div className="w-full flex-1 md:w-auto md:flex-none">
-            <Input
+            <input
               type="search"
               placeholder="Search..."
-              className="w-full md:w-[200px] lg:w-[300px]"
+              className="w-full rounded-md border border-gray-200 px-3 py-2 text-sm md:w-[200px] lg:w-[300px]"
             />
           </div>
           <nav className="flex items-center space-x-2">
-            <Button variant="ghost" size="sm" asChild>
+            <Button variant="ghost" asChild>
               <Link href="/sign-in">Sign In</Link>
             </Button>
-            <Button size="sm" asChild>
+            <Button asChild>
               <Link href="/sign-up">Sign Up</Link>
             </Button>
           </nav>
