@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
 
@@ -54,12 +55,12 @@ export function Navbar() {
         </div>
 
         <div className="mr-4 hidden md:flex">
-          <a href="/" className="mr-6 flex items-center space-x-2">
+          <Link href="/" className="mr-6 flex items-center space-x-2">
             <span className="hidden font-bold sm:inline-block">NEXT FORGE</span>
-          </a>
+          </Link>
           <nav className="flex space-x-4">
             {mainNav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className={`font-medium text-sm transition-colors hover:text-gray-900 ${
@@ -69,7 +70,7 @@ export function Navbar() {
                 }`}
               >
                 {item.title}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -83,18 +84,18 @@ export function Navbar() {
             />
           </div>
           <nav className="flex items-center space-x-2">
-            <a
+            <Link
               href="/sign-in"
               className="rounded-md px-3 py-2 font-medium text-gray-700 text-sm hover:bg-gray-100"
             >
               Sign In
-            </a>
-            <a
+            </Link>
+            <Link
               href="/sign-up"
               className="rounded-md bg-black px-3 py-2 font-medium text-sm text-white hover:bg-gray-800"
             >
               Sign Up
-            </a>
+            </Link>
           </nav>
         </div>
       </div>
@@ -105,7 +106,7 @@ export function Navbar() {
           <div className="border-t px-5 pt-4 pb-3">
             <nav className="flex flex-col space-y-4">
               {mainNav.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   className={`font-medium text-sm transition-colors hover:text-gray-900 ${
@@ -116,7 +117,7 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.title}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>
