@@ -7,7 +7,7 @@ import { X } from "lucide-react"
 
 import { cn } from "../../lib/utils"
 
-const SheetRoot = SheetPrimitive.Root
+const Sheet = SheetPrimitive.Root
 
 const SheetTrigger = SheetPrimitive.Trigger
 
@@ -127,7 +127,7 @@ const SheetDescription = React.forwardRef<
 SheetDescription.displayName = SheetPrimitive.Description.displayName
 
 export {
-  SheetRoot as Sheet,
+  Sheet,
   SheetPortal,
   SheetOverlay,
   SheetTrigger,

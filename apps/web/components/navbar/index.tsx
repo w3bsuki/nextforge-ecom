@@ -5,9 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
 
-// Import the components directly from @radix-ui/react-dialog instead of from design-system
-import * as SheetPrimitive from '@radix-ui/react-dialog';
-
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -17,10 +14,12 @@ import {
 } from '@repo/design-system/components/ui/navigation-menu';
 
 import {
+  Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
+  SheetTrigger,
 } from '@repo/design-system/components/ui/sheet';
 
 import { Button } from '@repo/design-system/components/ui/button';
@@ -67,13 +66,13 @@ export function Navbar() {
     >
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex items-center md:hidden">
-          <SheetPrimitive.Root>
-            <SheetPrimitive.Trigger asChild>
+          <Sheet>
+            <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="mr-2">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
-            </SheetPrimitive.Trigger>
+            </SheetTrigger>
             <SheetContent side="left" className="w-[300px] sm:w-[400px]">
               <SheetHeader>
                 <SheetTitle>Navigation</SheetTitle>
@@ -98,7 +97,7 @@ export function Navbar() {
                 ))}
               </nav>
             </SheetContent>
-          </SheetPrimitive.Root>
+          </Sheet>
         </div>
 
         <div className="mr-4 hidden md:flex">
