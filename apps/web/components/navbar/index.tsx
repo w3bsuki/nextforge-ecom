@@ -1,6 +1,8 @@
 'use client';
 
+import * as SheetPrimitive from '@radix-ui/react-dialog';
 import { cn } from '@repo/design-system/lib/utils';
+import { Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
@@ -13,18 +15,23 @@ import {
   navigationMenuTriggerStyle,
 } from '@repo/design-system/components/ui/navigation-menu';
 
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@repo/design-system/components/ui/sheet';
-
-import { Button } from '@repo/design-system/components/ui/button';
-import { Input } from '@repo/design-system/components/ui/input';
-import { Menu } from 'lucide-react';
+const Sheet = SheetPrimitive.Root;
+const SheetTrigger = SheetPrimitive.Trigger;
+const SheetContent = SheetPrimitive.Content;
+const SheetHeader = ({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      'flex flex-col space-y-2 text-center sm:text-left',
+      className
+    )}
+    {...props}
+  />
+);
+const SheetTitle = SheetPrimitive.Title;
+const SheetDescription = SheetPrimitive.Description;
 
 const mainNav = [
   {
