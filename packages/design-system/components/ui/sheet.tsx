@@ -7,38 +7,19 @@ import { X } from "lucide-react"
 
 import { cn } from "../../lib/utils"
 
-// Using forwardRef to ensure compatibility with React 19
+type SheetProps = React.ComponentPropsWithoutRef<typeof SheetPrimitive.Root>
+
 const Sheet = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof SheetPrimitive.Root>
->((props, ref) => (
+  SheetProps
+>(({ ...props }, ref) => (
   <SheetPrimitive.Root {...props} ref={ref} />
 ))
 Sheet.displayName = "Sheet"
 
-const SheetTrigger = React.forwardRef<
-  React.ElementRef<typeof SheetPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof SheetPrimitive.Trigger>
->((props, ref) => (
-  <SheetPrimitive.Trigger {...props} ref={ref} />
-))
-SheetTrigger.displayName = "SheetTrigger"
-
-const SheetClose = React.forwardRef<
-  React.ElementRef<typeof SheetPrimitive.Close>,
-  React.ComponentPropsWithoutRef<typeof SheetPrimitive.Close>
->((props, ref) => (
-  <SheetPrimitive.Close {...props} ref={ref} />
-))
-SheetClose.displayName = "SheetClose"
-
-const SheetPortal = React.forwardRef<
-  React.ElementRef<typeof SheetPrimitive.Portal>,
-  React.ComponentPropsWithoutRef<typeof SheetPrimitive.Portal>
->((props, ref) => (
-  <SheetPrimitive.Portal {...props} ref={ref as any} />
-))
-SheetPortal.displayName = "SheetPortal"
+const SheetTrigger = SheetPrimitive.Trigger
+const SheetClose = SheetPrimitive.Close
+const SheetPortal = SheetPrimitive.Portal
 
 const SheetOverlay = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Overlay>,
