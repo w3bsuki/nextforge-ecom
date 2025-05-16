@@ -1,17 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { Eye, Heart, ShoppingCart } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { Heart, ShoppingCart, Eye } from 'lucide-react';
-import { Badge } from '@repo/design-system/components/ui/badge';
-import { Button } from '@repo/design-system/components/ui/button';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@repo/design-system/components/ui/tooltip';
+import { useState } from 'react';
 
 export interface ProductCardProps {
   id: string;
@@ -44,9 +35,11 @@ export const ProductCard = ({
 }: ProductCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
-  
-  const discount = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
-  
+
+  const discount = originalPrice
+    ? Math.round(((originalPrice - price) / originalPrice) * 100)
+    : 0;
+
   const formatPrice = (value: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -55,98 +48,69 @@ export const ProductCard = ({
   };
 
   return (
-    <div 
-      className="group relative rounded-lg overflow-hidden border bg-background transition-all duration-200 hover:shadow-md"
+    <div
+      className="group relative overflow-hidden rounded-lg border bg-white transition-all duration-200 hover:shadow-md"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {/* Product badges */}
       <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
         {isNew && (
-          <Badge variant="secondary" className="bg-blue-500 text-white hover:bg-blue-600">
+          <span className="rounded bg-blue-500 px-2 py-1 font-medium text-white text-xs hover:bg-blue-600">
             New
-          </Badge>
+          </span>
         )}
         {isSale && (
-          <Badge variant="secondary" className="bg-red-500 text-white hover:bg-red-600">
+          <span className="rounded bg-red-500 px-2 py-1 font-medium text-white text-xs hover:bg-red-600">
             {discount}% OFF
-          </Badge>
+          </span>
         )}
         {isFeatured && (
-          <Badge variant="secondary" className="bg-purple-500 text-white hover:bg-purple-600">
+          <span className="rounded bg-purple-500 px-2 py-1 font-medium text-white text-xs hover:bg-purple-600">
             Featured
-          </Badge>
+          </span>
         )}
       </div>
-      
+
       {/* Quick actions */}
-      <div 
-        className={`absolute right-3 top-3 z-10 flex flex-col gap-2 transition-opacity duration-200 ${
+      <div
+        className={`absolute top-3 right-3 z-10 flex flex-col gap-2 transition-opacity duration-200 ${
           isHovered ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                size="icon"
-                variant="secondary"
-                className="h-8 w-8 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setIsWishlisted(!isWishlisted);
-                }}
-              >
-                <Heart 
-                  className={`h-4 w-4 ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-700'}`}
-                />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="left">
-              <p>Add to wishlist</p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-        
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                size="icon"
-                variant="secondary"
-                className="h-8 w-8 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white"
-              >
-                <ShoppingCart className="h-4 w-4 text-gray-700" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="left">
-              <p>Add to cart</p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-        
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Link href={`/product/${id}`}>
-                <Button
-                  size="icon"
-                  variant="secondary"
-                  className="h-8 w-8 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white"
-                >
-                  <Eye className="h-4 w-4 text-gray-700" />
-                </Button>
-              </Link>
-            </TooltipTrigger>
-            <TooltipContent side="left">
-              <p>Quick view</p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
+        <button
+          type="button"
+          aria-label="Add to wishlist"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-gray-700 backdrop-blur-sm hover:bg-white"
+          onClick={(e) => {
+            e.preventDefault();
+            setIsWishlisted(!isWishlisted);
+          }}
+        >
+          <Heart
+            className={`h-4 w-4 ${isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-700'}`}
+          />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Add to cart"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-gray-700 backdrop-blur-sm hover:bg-white"
+        >
+          <ShoppingCart className="h-4 w-4" />
+        </button>
+
+        <a
+          href={`/product/${id}`}
+          aria-label="Quick view"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-gray-700 backdrop-blur-sm hover:bg-white"
+        >
+          <Eye className="h-4 w-4" />
+        </a>
       </div>
-      
+
       {/* Product image */}
-      <Link href={`/product/${id}`} className="block">
+      <a href={`/product/${id}`} className="block">
         <div className="relative aspect-square overflow-hidden bg-gray-100">
           <Image
             src={image}
@@ -156,8 +120,8 @@ export const ProductCard = ({
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
-      </Link>
-      
+      </a>
+
       {/* Product info */}
       <div className="p-4">
         <div className="mb-2 flex items-center gap-2">
@@ -170,31 +134,37 @@ export const ProductCard = ({
               className="rounded-full"
             />
           )}
-          <p className="text-xs text-muted-foreground">{sellerName}</p>
+          <p className="text-gray-500 text-xs">{sellerName}</p>
         </div>
-        
-        <Link href={`/product/${id}`} className="block">
-          <h3 className="line-clamp-2 font-medium text-base group-hover:text-primary">{name}</h3>
-        </Link>
-        
+
+        <a href={`/product/${id}`} className="block">
+          <h3 className="line-clamp-2 font-medium text-base group-hover:text-blue-600">
+            {name}
+          </h3>
+        </a>
+
         <div className="mt-2 flex items-center justify-between">
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-base">{formatPrice(price)}</span>
+              <span className="font-semibold text-base">
+                {formatPrice(price)}
+              </span>
               {originalPrice && (
-                <span className="text-muted-foreground text-sm line-through">
+                <span className="text-gray-500 text-sm line-through">
                   {formatPrice(originalPrice)}
                 </span>
               )}
             </div>
-            
-            <div className="flex items-center gap-1 mt-1">
+
+            <div className="mt-1 flex items-center gap-1">
               <div className="flex">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <svg
                     key={i}
                     className={`h-3 w-3 ${
-                      i < rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
+                      i < rating
+                        ? 'fill-yellow-400 text-yellow-400'
+                        : 'text-gray-300'
                     }`}
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
@@ -203,16 +173,19 @@ export const ProductCard = ({
                   </svg>
                 ))}
               </div>
-              <span className="text-xs text-muted-foreground">({reviewCount})</span>
+              <span className="text-gray-500 text-xs">({reviewCount})</span>
             </div>
           </div>
-          
-          <Button size="sm" variant="outline" className="ml-auto h-8">
+
+          <button
+            type="button"
+            className="ml-auto flex h-8 items-center justify-center rounded-md border border-gray-300 bg-white px-2 text-sm hover:bg-gray-50"
+          >
             <ShoppingCart className="mr-1 h-3.5 w-3.5" />
             <span className="text-xs">Add</span>
-          </Button>
+          </button>
         </div>
       </div>
     </div>
   );
-}; 
+};
