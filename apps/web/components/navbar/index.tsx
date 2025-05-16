@@ -1,6 +1,7 @@
 'use client';
 
-import * as SheetPrimitive from '@radix-ui/react-dialog';
+import { Button } from '@repo/design-system/components/ui/button';
+import { Input } from '@repo/design-system/components/ui/input';
 import { cn } from '@repo/design-system/lib/utils';
 import { Menu } from 'lucide-react';
 import Link from 'next/link';
@@ -15,23 +16,14 @@ import {
   navigationMenuTriggerStyle,
 } from '@repo/design-system/components/ui/navigation-menu';
 
-const Sheet = SheetPrimitive.Root;
-const SheetTrigger = SheetPrimitive.Trigger;
-const SheetContent = SheetPrimitive.Content;
-const SheetHeader = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={cn(
-      'flex flex-col space-y-2 text-center sm:text-left',
-      className
-    )}
-    {...props}
-  />
-);
-const SheetTitle = SheetPrimitive.Title;
-const SheetDescription = SheetPrimitive.Description;
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@repo/design-system/components/ui/dialog';
 
 const mainNav = [
   {
@@ -73,20 +65,20 @@ export function Navbar() {
     >
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex items-center md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
+          <Dialog>
+            <DialogTrigger asChild>
               <Button variant="ghost" size="icon" className="mr-2">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] sm:w-[400px]">
-              <SheetHeader>
-                <SheetTitle>Navigation</SheetTitle>
-                <SheetDescription>
+            </DialogTrigger>
+            <DialogContent className="top-0 left-0 w-[300px] sm:w-[400px]">
+              <DialogHeader>
+                <DialogTitle>Navigation</DialogTitle>
+                <DialogDescription>
                   Explore our platform features and resources.
-                </SheetDescription>
-              </SheetHeader>
+                </DialogDescription>
+              </DialogHeader>
               <nav className="mt-4 flex flex-col space-y-4">
                 {mainNav.map((item) => (
                   <Link
@@ -103,8 +95,8 @@ export function Navbar() {
                   </Link>
                 ))}
               </nav>
-            </SheetContent>
-          </Sheet>
+            </DialogContent>
+          </Dialog>
         </div>
 
         <div className="mr-4 hidden md:flex">
