@@ -22,7 +22,7 @@ The web platform serves as our primary marketplace for buying and selling clothe
 - Deal sections (New Arrivals, Best Sellers, etc.)
 - Recently viewed items
 - Recommended based on browsing
-- Quick filters (Size, Brand, Price Range)w
+- Quick filters (Size, Brand, Price Range)
 
 ### 2. Product Discovery
 

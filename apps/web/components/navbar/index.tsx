@@ -1,30 +1,31 @@
-'use client'
+'use client';
 
-import * as React from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { motion } from 'framer-motion'
-import { cn } from '@repo/design-system/lib/utils'
+import { cn } from '@repo/design-system/lib/utils';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import * as React from 'react';
+
+// Import the components directly from @radix-ui/react-dialog instead of from design-system
+import * as SheetPrimitive from '@radix-ui/react-dialog';
+
 import {
   NavigationMenu,
-  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from '@repo/design-system/components/ui/navigation-menu'
+} from '@repo/design-system/components/ui/navigation-menu';
+
 import {
-  Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
-} from '@repo/design-system/components/ui/sheet'
-import { Button } from '@repo/design-system/components/ui/button'
-import { Input } from '@repo/design-system/components/ui/input'
-import { Menu } from 'lucide-react'
+} from '@repo/design-system/components/ui/sheet';
+
+import { Button } from '@repo/design-system/components/ui/button';
+import { Input } from '@repo/design-system/components/ui/input';
+import { Menu } from 'lucide-react';
 
 const mainNav = [
   {
@@ -43,19 +44,19 @@ const mainNav = [
     title: 'Blog',
     href: '/blog',
   },
-]
+];
 
 export function Navbar() {
-  const pathname = usePathname()
-  const [isScrolled, setIsScrolled] = React.useState(false)
+  const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = React.useState(false);
 
   React.useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+      setIsScrolled(window.scrollY > 0);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <header
@@ -66,13 +67,13 @@ export function Navbar() {
     >
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex items-center md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
+          <SheetPrimitive.Root>
+            <SheetPrimitive.Trigger asChild>
               <Button variant="ghost" size="icon" className="mr-2">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
-            </SheetTrigger>
+            </SheetPrimitive.Trigger>
             <SheetContent side="left" className="w-[300px] sm:w-[400px]">
               <SheetHeader>
                 <SheetTitle>Navigation</SheetTitle>
@@ -80,15 +81,15 @@ export function Navbar() {
                   Explore our platform features and resources.
                 </SheetDescription>
               </SheetHeader>
-              <nav className="flex flex-col space-y-4 mt-4">
+              <nav className="mt-4 flex flex-col space-y-4">
                 {mainNav.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'text-sm font-medium transition-colors hover:text-primary',
+                      'font-medium text-sm transition-colors hover:text-primary',
                       pathname === item.href
-                        ? 'text-foreground'
+                        ? 'font-medium text-foreground'
                         : 'text-foreground/60'
                     )}
                   >
@@ -97,14 +98,12 @@ export function Navbar() {
                 ))}
               </nav>
             </SheetContent>
-          </Sheet>
+          </SheetPrimitive.Root>
         </div>
-        
+
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <span className="hidden font-bold sm:inline-block">
-              NEXT FORGE
-            </span>
+            <span className="hidden font-bold sm:inline-block">NEXT FORGE</span>
           </Link>
           <NavigationMenu>
             <NavigationMenuList>
@@ -114,9 +113,9 @@ export function Navbar() {
                     href={item.href}
                     className={cn(
                       navigationMenuTriggerStyle(),
-                      'text-sm font-medium transition-colors hover:text-primary',
+                      'font-medium text-sm transition-colors hover:text-primary',
                       pathname === item.href
-                        ? 'text-foreground'
+                        ? 'font-medium text-foreground'
                         : 'text-foreground/60'
                     )}
                   >
@@ -147,5 +146,5 @@ export function Navbar() {
         </div>
       </div>
     </header>
-  )
-} 
+  );
+}
