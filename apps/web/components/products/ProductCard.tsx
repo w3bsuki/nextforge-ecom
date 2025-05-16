@@ -1,7 +1,9 @@
-'use client';
-
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Heart, ShoppingCart } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface ProductCardProps {
   id: string;
@@ -28,8 +30,8 @@ export function ProductCard({
   seller,
 }: ProductCardProps) {
   return (
-    <div className="group overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-      <a href={`/product/${id}`}>
+    <Card className="group overflow-hidden">
+      <Link href={`/product/${id}`}>
         <div className="relative aspect-square overflow-hidden">
           <Image
             src={image}
@@ -38,48 +40,46 @@ export function ProductCard({
             className="object-cover transition-transform group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          <button
-            type="button"
-            className="absolute right-2 top-2 rounded-full bg-white/80 p-2 opacity-0 transition-opacity group-hover:opacity-100"
+          <Button
+            size="icon"
+            variant="ghost"
+            className="absolute top-2 right-2 opacity-0 transition-opacity group-hover:opacity-100"
           >
             <Heart className="h-5 w-5" />
-          </button>
+          </Button>
         </div>
-      </a>
+      </Link>
 
-      <div className="p-4">
+      <CardContent className="p-4">
         <div className="mb-2 flex items-center justify-between">
-          <span className="rounded-full bg-gray-100 px-2 py-1 text-xs font-medium">
+          <Badge variant="secondary" className="text-xs">
             {condition}
-          </span>
-          <span className="text-sm text-gray-500">{size}</span>
+          </Badge>
+          <span className="text-muted-foreground text-sm">{size}</span>
         </div>
 
-        <a href={`/product/${id}`} className="group-hover:underline">
+        <Link href={`/product/${id}`} className="group-hover:underline">
           <h3 className="line-clamp-2 font-medium">{title}</h3>
-        </a>
+        </Link>
 
         <div className="mt-2 flex items-center justify-between">
-          <span className="text-lg font-bold">${price.toFixed(2)}</span>
-          <span className="text-sm text-gray-500">{brand}</span>
+          <span className="font-bold text-lg">${price.toFixed(2)}</span>
+          <span className="text-muted-foreground text-sm">{brand}</span>
         </div>
 
-        <div className="mt-2 flex items-center text-sm text-gray-500">
+        <div className="mt-2 flex items-center text-muted-foreground text-sm">
           <span>{seller.name}</span>
           <span className="mx-1">•</span>
           <span>★ {seller.rating.toFixed(1)}</span>
         </div>
-      </div>
+      </CardContent>
 
-      <div className="border-t border-gray-100 p-4 pt-3">
-        <button
-          type="button"
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-black py-2 px-4 font-medium text-white hover:bg-gray-800"
-        >
+      <CardFooter className="p-4 pt-0">
+        <Button className="w-full gap-2">
           <ShoppingCart className="h-4 w-4" />
           Add to Cart
-        </button>
-      </div>
-    </div>
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }
