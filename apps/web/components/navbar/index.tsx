@@ -1,21 +1,8 @@
 'use client';
 
-import { cn } from '@repo/design-system/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import * as React from 'react';
-
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from '@repo/design-system/components/ui/navigation-menu';
-
-import { Button } from '@repo/design-system/components/ui/button';
-import { Input } from '@repo/design-system/components/ui/input';
-import { Menu, X } from 'lucide-react';
 
 const mainNav = [
   {
@@ -49,75 +36,66 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
   return (
     <header
-      className={cn(
-        'sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60',
-        isScrolled && 'shadow-sm'
-      )}
+      className={`sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur ${
+        isScrolled ? 'shadow-sm' : ''
+      }`}
     >
-      <div className="container flex h-16 items-center">
+      <div className="container mx-auto flex h-16 items-center px-4">
         <div className="mr-4 flex items-center md:hidden">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="mr-2"
-            onClick={toggleMobileMenu}
+          <button
+            type="button"
+            className="mr-2 p-2"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-            <span className="sr-only">Toggle menu</span>
-          </Button>
+            {mobileMenuOpen ? 'X' : '☰'}
+          </button>
         </div>
 
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <span className="hidden font-bold sm:inline-block">NEXT FORGE</span>
           </Link>
-          <NavigationMenu>
-            <NavigationMenuList>
-              {mainNav.map((item) => (
-                <NavigationMenuItem key={item.href}>
-                  <NavigationMenuLink
-                    href={item.href}
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      'font-medium text-sm transition-colors hover:text-primary',
-                      pathname === item.href
-                        ? 'font-medium text-foreground'
-                        : 'text-foreground/60'
-                    )}
-                  >
-                    {item.title}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
+          <nav className="flex space-x-4">
+            {mainNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`font-medium text-sm transition-colors hover:text-gray-900 ${
+                  pathname === item.href
+                    ? 'font-medium text-black'
+                    : 'text-gray-600'
+                }`}
+              >
+                {item.title}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-4">
           <div className="w-full flex-1 md:w-auto md:flex-none">
-            <Input
+            <input
               type="search"
               placeholder="Search..."
-              className="w-full md:w-[200px] lg:w-[300px]"
+              className="w-full rounded-md border border-gray-300 px-3 py-2 md:w-[200px] lg:w-[300px]"
             />
           </div>
           <nav className="flex items-center space-x-2">
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/sign-in">Sign In</Link>
-            </Button>
-            <Button size="sm" asChild>
-              <Link href="/sign-up">Sign Up</Link>
-            </Button>
+            <Link
+              href="/sign-in"
+              className="rounded-md px-3 py-2 font-medium text-gray-700 text-sm hover:bg-gray-100"
+            >
+              Sign In
+            </Link>
+            <Link
+              href="/sign-up"
+              className="rounded-md bg-black px-3 py-2 font-medium text-sm text-white hover:bg-gray-800"
+            >
+              Sign Up
+            </Link>
           </nav>
         </div>
       </div>
@@ -131,12 +109,11 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={cn(
-                    'font-medium text-sm transition-colors hover:text-primary',
+                  className={`font-medium text-sm transition-colors hover:text-gray-900 ${
                     pathname === item.href
-                      ? 'font-medium text-foreground'
-                      : 'text-foreground/60'
-                  )}
+                      ? 'font-medium text-black'
+                      : 'text-gray-600'
+                  }`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.title}
