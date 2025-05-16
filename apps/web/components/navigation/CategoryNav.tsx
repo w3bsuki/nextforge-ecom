@@ -1,12 +1,6 @@
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from '@/components/ui/navigation-menu';
-import Link from 'next/link';
+'use client';
+
+import { useState } from 'react';
 
 const categories = [
   {
@@ -64,48 +58,62 @@ const categories = [
 ];
 
 export function CategoryNav() {
+  const [openCategory, setOpenCategory] = useState<string | null>(null);
+
+  const toggleCategory = (categoryName: string) => {
+    if (openCategory === categoryName) {
+      setOpenCategory(null);
+    } else {
+      setOpenCategory(categoryName);
+    }
+  };
+
   return (
-    <NavigationMenu>
-      <NavigationMenuList className="flex-wrap justify-start">
+    <nav className="relative">
+      <ul className="flex flex-wrap justify-start">
         {categories.map((category) => (
-          <NavigationMenuItem key={category.name}>
-            <NavigationMenuTrigger>{category.name}</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2">
-                <li className="row-span-3">
-                  <NavigationMenuLink asChild>
-                    <Link
+          <li key={category.name} className="relative">
+            <button
+              onClick={() => toggleCategory(category.name)}
+              className="px-4 py-2 font-medium text-sm"
+            >
+              {category.name}
+            </button>
+
+            {openCategory === category.name && (
+              <div className="absolute left-0 z-10 mt-2 rounded-md bg-white p-4 shadow-lg">
+                <ul className="grid w-[400px] gap-3 md:w-[500px] md:grid-cols-2">
+                  <li className="row-span-3">
+                    <a
                       href={category.href}
-                      className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+                      className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gray-100 p-6 no-underline outline-none"
                     >
                       <div className="mt-4 mb-2 font-medium text-lg">
                         {category.name}
                       </div>
-                      <p className="text-muted-foreground text-sm leading-tight">
+                      <p className="text-gray-500 text-sm leading-tight">
                         Browse all {category.name.toLowerCase()}
                       </p>
-                    </Link>
-                  </NavigationMenuLink>
-                </li>
-                {category.subcategories.map((item) => (
-                  <li key={item.name}>
-                    <NavigationMenuLink asChild>
-                      <Link
+                    </a>
+                  </li>
+                  {category.subcategories.map((item) => (
+                    <li key={item.name}>
+                      <a
                         href={item.href}
-                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                        className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-gray-100"
                       >
                         <div className="font-medium text-sm leading-none">
                           {item.name}
                         </div>
-                      </Link>
-                    </NavigationMenuLink>
-                  </li>
-                ))}
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
         ))}
-      </NavigationMenuList>
-    </NavigationMenu>
+      </ul>
+    </nav>
   );
 }
