@@ -13,18 +13,9 @@ import {
   navigationMenuTriggerStyle,
 } from '@repo/design-system/components/ui/navigation-menu';
 
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@repo/design-system/components/ui/sheet';
-
 import { Button } from '@repo/design-system/components/ui/button';
 import { Input } from '@repo/design-system/components/ui/input';
-import { Menu } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const mainNav = [
   {
@@ -48,6 +39,7 @@ const mainNav = [
 export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -56,6 +48,10 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
 
   return (
     <header
@@ -66,38 +62,19 @@ export function Navbar() {
     >
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex items-center md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="mr-2">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] sm:w-[400px]">
-              <SheetHeader>
-                <SheetTitle>Navigation</SheetTitle>
-                <SheetDescription>
-                  Explore our platform features and resources.
-                </SheetDescription>
-              </SheetHeader>
-              <nav className="mt-4 flex flex-col space-y-4">
-                {mainNav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn(
-                      'font-medium text-sm transition-colors hover:text-primary',
-                      pathname === item.href
-                        ? 'font-medium text-foreground'
-                        : 'text-foreground/60'
-                    )}
-                  >
-                    {item.title}
-                  </Link>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="mr-2"
+            onClick={toggleMobileMenu}
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+            <span className="sr-only">Toggle menu</span>
+          </Button>
         </div>
 
         <div className="mr-4 hidden md:flex">
@@ -144,6 +121,31 @@ export function Navbar() {
           </nav>
         </div>
       </div>
+
+      {/* Mobile menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden">
+          <div className="border-t px-5 pt-4 pb-3">
+            <nav className="flex flex-col space-y-4">
+              {mainNav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    'font-medium text-sm transition-colors hover:text-primary',
+                    pathname === item.href
+                      ? 'font-medium text-foreground'
+                      : 'text-foreground/60'
+                  )}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.title}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
