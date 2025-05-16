@@ -13,13 +13,15 @@ import {
   navigationMenuTriggerStyle,
 } from '@repo/design-system/components/ui/navigation-menu';
 
+import {} from '@radix-ui/react-dialog';
+
 import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
+  Sheet as SheetComponent,
+  SheetContent as SheetContentComponent,
+  SheetDescription as SheetDescriptionComponent,
+  SheetHeader as SheetHeaderComponent,
+  SheetTitle as SheetTitleComponent,
+  SheetTrigger as SheetTriggerComponent,
 } from '@repo/design-system/components/ui/sheet';
 
 import { Button } from '@repo/design-system/components/ui/button';
@@ -66,20 +68,23 @@ export function Navbar() {
     >
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex items-center md:hidden">
-          <Sheet>
-            <SheetTrigger asChild>
+          <SheetComponent>
+            <SheetTriggerComponent asChild>
               <Button variant="ghost" size="icon" className="mr-2">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] sm:w-[400px]">
-              <SheetHeader>
-                <SheetTitle>Navigation</SheetTitle>
-                <SheetDescription>
+            </SheetTriggerComponent>
+            <SheetContentComponent
+              side="left"
+              className="w-[300px] sm:w-[400px]"
+            >
+              <SheetHeaderComponent>
+                <SheetTitleComponent>Navigation</SheetTitleComponent>
+                <SheetDescriptionComponent>
                   Explore our platform features and resources.
-                </SheetDescription>
-              </SheetHeader>
+                </SheetDescriptionComponent>
+              </SheetHeaderComponent>
               <nav className="mt-4 flex flex-col space-y-4">
                 {mainNav.map((item) => (
                   <Link
@@ -96,8 +101,8 @@ export function Navbar() {
                   </Link>
                 ))}
               </nav>
-            </SheetContent>
-          </Sheet>
+            </SheetContentComponent>
+          </SheetComponent>
         </div>
 
         <div className="mr-4 hidden md:flex">
