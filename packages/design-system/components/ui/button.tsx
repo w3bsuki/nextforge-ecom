@@ -39,7 +39,12 @@ export interface ButtonProps
   asChild?: boolean
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+type ButtonComponent = {
+  (props: ButtonProps): React.ReactElement | null;
+  displayName?: string;
+}
+
+const Button: ButtonComponent = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
     return (
