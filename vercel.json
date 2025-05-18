@@ -2,7 +2,6 @@
   "pnpmVersion": "10.8.0",
   "buildCommand": "pnpm vercel-build-web",
   "devCommand": "pnpm run dev",
-  "installCommand": "pnpm install",
   "outputDirectory": "apps/web/.next",
   "framework": "nextjs",
   "env": {
