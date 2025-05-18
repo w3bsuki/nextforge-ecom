@@ -79,7 +79,7 @@
   }
 
   * {
-    @apply border-border outline-ring/50;
+    @apply border-gray-200 outline-ring/50;
   }
 
   body {
@@ -90,7 +90,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    @apply border-solid border-border;
+    @apply border-solid border-gray-200;
   }
 
   * {
