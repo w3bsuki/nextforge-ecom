@@ -1,8 +1,8 @@
 {
-  "version": 2,
-  "buildCommand": "pnpm run vercel-build",
+  "buildCommand": "pnpm vercel-build-web",
   "devCommand": "pnpm run dev",
   "installCommand": "pnpm install",
+  "outputDirectory": "apps/web/.next",
   "framework": "nextjs",
   "env": {
     "BASEHUB_TOKEN": "bshb_pk_e7mef5bhffhack6ljzm20noald8nizq5g6209f84u3q3l3x3lh5qrkqv4cezte28",

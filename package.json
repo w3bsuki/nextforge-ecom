@@ -4,9 +4,7 @@
   "bin": {
     "next-forge": "dist/index.js"
   },
-  "files": [
-    "dist/index.js"
-  ],
+  "files": ["dist/index.js"],
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
@@ -31,8 +29,8 @@
     "@swc/register": "^0.1.10",
     "@turbo/gen": "^2.5.3",
     "@types/node": "^22.15.18",
-    "@types/react": "^19.1.4",
-    "@types/react-dom": "^19.1.5",
+    "@types/react": "^18.2.67",
+    "@types/react-dom": "^18.2.22",
     "bufferutil": "^4.0.9",
     "tsup": "^8.4.0",
     "turbo": "^2.5.3",
@@ -53,8 +51,8 @@
     "commander": "^13.1.0",
     "cross-env": "^7.0.3",
     "negotiator": "^1.0.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
     "react-error-boundary": "^6.0.0"
   },
   "type": "module"
