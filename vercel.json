@@ -1,5 +1,6 @@
 {
   "pnpmVersion": "10.8.0",
+  "installCommand": "pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm vercel-build-web",
   "devCommand": "pnpm run dev",
   "outputDirectory": "apps/web/.next",
