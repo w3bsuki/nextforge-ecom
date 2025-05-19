@@ -20,6 +20,7 @@ module.exports = {
         border: '#e2e8f0',
         input: '#e2e8f0',
         ring: '#94a3b8',
+        outline: '#94a3b8',
         background: '#ffffff',
         foreground: '#020817',
         gray: {
