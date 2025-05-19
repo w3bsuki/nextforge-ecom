@@ -7,6 +7,13 @@ module.exports = {
     '../../packages/design-system/components/**/*.{js,ts,jsx,tsx,mdx}',
     '../../packages/design-system/styles/**/*.{js,ts,jsx,tsx,css}',
   ],
+  safelist: [
+    'border-gray-200',
+    'focus-visible:ring-ring',
+    'focus-visible:ring-offset-2',
+    'focus-visible:outline-none',
+    'focus-visible:ring-2',
+  ],
   theme: {
     container: {
       center: true,

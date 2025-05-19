@@ -7,19 +7,25 @@ interface AuthProviderProps {
   children: ReactNode;
 }
 
-interface AppearanceProps {
-  baseTheme: typeof dark;
-}
-
 // Use a temporary wrapper to avoid type issues with older Clerk version
-const ClerkProviderWrapper: FC<{ children: ReactNode; appearance?: { baseTheme: typeof dark } }> = ({
-  children,
-  appearance,
-}) => {
-  // This is a wrapper component to handle the older version of Clerk
+const ClerkProviderWrapper: FC<{
+  children: ReactNode;
+  appearance?: { baseTheme: typeof dark };
+  publishableKey?: string;
+}> = ({ children, appearance, publishableKey }) => {
+  // This is a wrapper component to handle compatibility with different Clerk versions
   // @ts-ignore - Ignoring type issues for compatibility
   const ClerkProvider = require('@clerk/nextjs').ClerkProvider;
-  return <ClerkProvider appearance={appearance}>{children}</ClerkProvider>;
+
+  // Get the publishable key from environment if not provided
+  const key =
+    publishableKey || process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || '';
+
+  return (
+    <ClerkProvider appearance={appearance} publishableKey={key}>
+      {children}
+    </ClerkProvider>
+  );
 };
 
 export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {

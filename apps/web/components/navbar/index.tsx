@@ -1,6 +1,4 @@
 'use client';
-
-import { Button } from '@repo/design-system/components/ui/button';
 import { cn } from '@repo/design-system/lib/utils';
 import { Menu } from 'lucide-react';
 import Link from 'next/link';
@@ -48,15 +46,17 @@ export function Navbar() {
     >
       <div className="container mx-auto flex h-16 items-center px-4">
         <div className="mr-4 flex items-center md:hidden">
-          <Button
-            variant="ghost"
-            size="icon"
+          <button
+            type="button"
+            className={cn(
+              'inline-flex h-10 w-10 items-center justify-center rounded-md font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+              'hover:bg-accent hover:text-accent-foreground'
+            )}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="inline-flex items-center justify-center"
           >
             <Menu className="h-5 w-5" />
             <span className="sr-only">Toggle menu</span>
-          </Button>
+          </button>
           {isMenuOpen && (
             <div className="absolute top-16 left-0 w-full bg-white p-4 shadow-lg">
               <nav className="flex flex-col space-y-4">
@@ -107,12 +107,24 @@ export function Navbar() {
             />
           </div>
           <nav className="flex items-center space-x-2">
-            <Button variant="ghost" asChild>
-              <Link href="/sign-in">Sign In</Link>
-            </Button>
-            <Button asChild>
-              <Link href="/sign-up">Sign Up</Link>
-            </Button>
+            <Link
+              href="/sign-in"
+              className={cn(
+                'inline-flex h-10 items-center justify-center rounded-md px-4 py-2 font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+                'hover:bg-accent hover:text-accent-foreground'
+              )}
+            >
+              Sign In
+            </Link>
+            <Link
+              href="/sign-up"
+              className={cn(
+                'inline-flex h-10 items-center justify-center rounded-md px-4 py-2 font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+                'bg-primary text-primary-foreground hover:bg-primary/90'
+              )}
+            >
+              Sign Up
+            </Link>
           </nav>
         </div>
       </div>

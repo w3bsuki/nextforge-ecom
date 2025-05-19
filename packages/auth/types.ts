@@ -14,12 +14,26 @@ export type AuthMiddlewareConfig = {
   ignoredRoutes?: string[];
 };
 
-// Create our own version of AuthObject compatible with older Clerk versions
+/**
+ * Create our own version of AuthObject compatible with older Clerk versions
+ * This interface aims to be compatible with multiple versions of Clerk
+ */
 export interface AuthObject {
   userId: string | null;
   sessionId: string | null;
   orgId?: string | null;
+  orgRole?: string | null;
+  orgSlug?: string | null;
   getToken: (options?: { template?: string }) => Promise<string | null>;
+  has?: {
+    role: (role: string) => boolean;
+    permission: (permission: string) => boolean;
+  };
+  organization?: {
+    id: string;
+    role: string;
+    permissions: string[];
+  };
 }
 
 export type { OrganizationMembership };
