@@ -6,7 +6,8 @@ export {
   clerkClient,
 } from '@clerk/nextjs/server';
 
-export type { AuthObject } from '@clerk/nextjs/server';
+// AuthObject is not available in this version of Clerk
+// export type { AuthObject } from '@clerk/nextjs/server';
 
 export type { OrganizationMembership } from './types';
 
