@@ -54,7 +54,7 @@ export function Navbar() {
             )}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            <Menu className="h-5 w-5" />
+            {React.createElement(Menu, { className: 'h-5 w-5' })}
             <span className="sr-only">Toggle menu</span>
           </button>
           {isMenuOpen && (

@@ -8,11 +8,32 @@ module.exports = {
     '../../packages/design-system/styles/**/*.{js,ts,jsx,tsx,css}',
   ],
   safelist: [
+    // Border utilities
     'border-gray-200',
+    'border-b',
+    // Focus utilities
     'focus-visible:ring-ring',
     'focus-visible:ring-offset-2',
     'focus-visible:outline-none',
     'focus-visible:ring-2',
+    // Background utilities
+    'bg-white/95',
+    'bg-white/60',
+    'bg-primary',
+    'bg-primary/90',
+    // Text utilities
+    'text-primary-foreground',
+    'text-gray-900',
+    'text-gray-500',
+    // State utilities
+    'hover:bg-accent',
+    'hover:text-accent-foreground',
+    'hover:bg-primary/90',
+    'hover:text-gray-900',
+    'disabled:pointer-events-none',
+    'disabled:opacity-50',
+    // Layout utilities
+    'supports-[backdrop-filter]:bg-white/60',
   ],
   theme: {
     container: {
