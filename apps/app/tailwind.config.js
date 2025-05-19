@@ -76,8 +76,10 @@ module.exports = {
   plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
   safelist: [
     'outline-ring',
+    'outline-ring/50',
     'ring-ring',
     'focus-visible:ring-ring',
-    'focus-visible:outline-ring'
-  ]
+    'focus-visible:outline-ring',
+    'border-gray-200',
+  ],
 };

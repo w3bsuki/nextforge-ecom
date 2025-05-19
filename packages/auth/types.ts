@@ -1,4 +1,4 @@
-import type { OrganizationMembership } from '@clerk/nextjs';
+// import type { OrganizationMembership } from '@clerk/nextjs';
 // import type { AuthObject } from '@clerk/nextjs/server';
 import type { NextRequest, NextResponse } from 'next/server';
 
@@ -36,4 +36,15 @@ export interface AuthObject {
   };
 }
 
-export type { OrganizationMembership };
+// Create our own OrganizationMembership type for compatibility
+export interface OrganizationMembership {
+  id: string;
+  role: string;
+  organization: {
+    id: string;
+    name: string;
+    slug?: string;
+  };
+  publicMetadata?: Record<string, unknown>;
+  privateMetadata?: Record<string, unknown>;
+}
