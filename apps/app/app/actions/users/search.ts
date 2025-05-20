@@ -43,11 +43,14 @@ export const searchUsers = async (
       limit: 100,
     });
 
-    const users = members.data.map((user) => ({
-      id: user.id,
-      name: getName(user) ?? user.publicUserData?.identifier,
-      imageUrl: user.publicUserData?.imageUrl,
-    }));
+    const users = members.data.map((user) => {
+      const memberUser = user as OrganizationMembership;
+      return {
+        id: memberUser.id,
+        name: getName(memberUser) ?? memberUser.publicUserData?.identifier,
+        imageUrl: memberUser.publicUserData?.imageUrl,
+      };
+    });
 
     const fuse = new Fuse(users, {
       keys: ['name'],

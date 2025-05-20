@@ -70,16 +70,21 @@ export const getUsers = async (
     });
 
     const data: UserInfo[] = members.data
-      .filter(
-        (user) =>
-          user.publicUserData?.userId &&
-          userIds.includes(user.publicUserData.userId)
-      )
-      .map((user) => ({
-        name: getName(user) ?? 'Unknown user',
-        picture: user.publicUserData?.imageUrl ?? '',
-        color: colors[Math.floor(Math.random() * colors.length)],
-      }));
+      .filter((user) => {
+        const clerkUser = user as OrganizationMembership;
+        return (
+          clerkUser.publicUserData?.userId &&
+          userIds.includes(clerkUser.publicUserData.userId)
+        );
+      })
+      .map((user) => {
+        const clerkUser = user as OrganizationMembership;
+        return {
+          name: getName(clerkUser) ?? 'Unknown user',
+          picture: clerkUser.publicUserData?.imageUrl ?? '',
+          color: colors[Math.floor(Math.random() * colors.length)],
+        };
+      });
 
     return { data };
   } catch (error) {

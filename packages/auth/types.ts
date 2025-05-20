@@ -47,4 +47,11 @@ export interface OrganizationMembership {
   };
   publicMetadata?: Record<string, unknown>;
   privateMetadata?: Record<string, unknown>;
+  publicUserData?: {
+    firstName?: string;
+    lastName?: string;
+    identifier?: string;
+    userId?: string;
+    imageUrl?: string;
+  };
 }
